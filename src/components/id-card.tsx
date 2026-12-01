@@ -2,19 +2,31 @@
 
 import Image from "next/image";
 import { RotateCcw } from "lucide-react";
-import { motion, useMotionValue, useSpring } from "motion/react";
-import { useState } from "react";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { useRef, useState, type PointerEvent } from "react";
 import type { Focus, Identity } from "@/content/portfolio";
+import { Reveal } from "./reveal";
 
 export function IdCard({ portrait, identity, focus }: { portrait: string | null; identity: Identity; focus: readonly Focus[] }) {
   const [flipped, setFlipped] = useState(false);
   const restAngle = -4;
   const angle = useMotionValue(restAngle);
-  const swing = useSpring(angle, { stiffness: 88, damping: 13 });
+  const swing = useSpring(angle, { stiffness: 100, damping: 11, mass: 1.2 });
+  const reducedMotion = useReducedMotion();
+  const drag = useRef<{ pointerId: number; startX: number; moved: boolean } | null>(null);
+  const suppressClick = useRef(false);
+
+  function release(event: PointerEvent<HTMLButtonElement>) {
+    const gesture = drag.current;
+    if (gesture?.pointerId !== event.pointerId) return;
+    suppressClick.current = gesture.moved;
+    drag.current = null;
+    angle.set(restAngle);
+  }
 
   return (
-    <div className="badge-display">
-      <motion.div className="badge-hanging" style={{ rotate: swing }}>
+    <Reveal className="badge-display" delay={70}>
+      <motion.div className="badge-hanging" style={{ rotate: reducedMotion ? 0 : swing }}>
         <div className="lanyard" aria-hidden="true">
           <span /><span /><i /><b />
         </div>
@@ -25,13 +37,39 @@ export function IdCard({ portrait, identity, focus }: { portrait: string | null;
           aria-pressed={flipped}
           aria-describedby="id-card-description"
           data-flipped={flipped}
-          onClick={() => setFlipped(!flipped)}
-          onPointerMove={(event) => {
-            if (event.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-            const bounds = event.currentTarget.getBoundingClientRect();
-            angle.set((event.clientX - bounds.left) / bounds.width * 14 - 7);
+          onClick={(event) => {
+            if (event.detail > 0 && suppressClick.current) {
+              suppressClick.current = false;
+              return;
+            }
+            setFlipped((value) => !value);
+            if (!reducedMotion) {
+              swing.jump(flipped ? -10 : 4);
+              swing.set(restAngle);
+            }
           }}
-          onPointerLeave={() => { if (!matchMedia("(prefers-reduced-motion: reduce)").matches) angle.set(restAngle); }}
+          onPointerDown={(event) => {
+            suppressClick.current = false;
+            if (reducedMotion || event.button !== 0 || !event.isPrimary) return;
+            drag.current = { pointerId: event.pointerId, startX: event.clientX, moved: false };
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }}
+          onPointerMove={(event) => {
+            if (reducedMotion) return;
+            const gesture = drag.current;
+            if (gesture?.pointerId === event.pointerId) {
+              const delta = event.clientX - gesture.startX;
+              if (Math.abs(delta) > 6) gesture.moved = true;
+              if (gesture.moved) angle.set(restAngle + Math.max(-26, Math.min(26, delta / 4)));
+            } else if (event.pointerType === "mouse") {
+              const bounds = event.currentTarget.getBoundingClientRect();
+              angle.set((event.clientX - bounds.left) / bounds.width * 14 - 7);
+            }
+          }}
+          onPointerUp={release}
+          onPointerCancel={release}
+          onLostPointerCapture={release}
+          onPointerLeave={() => { if (!drag.current) angle.set(restAngle); }}
         >
           <span className="id-card-inner">
             <span className="id-face id-front" aria-hidden={flipped}>
@@ -55,6 +93,6 @@ export function IdCard({ portrait, identity, focus }: { portrait: string | null;
         Select to flip the ID
       </p>
       <span className="sr-only" role="status">{flipped ? `Back of developer ID. ${focus.map(({ name }) => name).join(", ")}.` : "Front of developer ID."}</span>
-    </div>
+    </Reveal>
   );
 }

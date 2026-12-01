@@ -1,6 +1,6 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
+import { Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { CharacterMedia } from "@/content/media";
 
@@ -144,28 +144,31 @@ export function Character({ media, name }: { media: CharacterMedia; name: string
   }, [media.mp4, media.webm]);
 
   const soundEnabled = sound === "enabled";
+  const SoundIcon = soundEnabled ? Volume2 : VolumeX;
 
   return (
     <div className="character">
       <div className="character-media">
         <div className="character-frame">
-          {media.poster && <img src={media.poster} alt={description} width={480} height={720} fetchPriority="high" />}
-          {hasVideo && !unavailable && (
-            <video
-              id="hero-talking-video"
-              ref={videoRef}
-              poster={media.poster ?? undefined}
-              preload="none"
-              playsInline
-              loop
-              disablePictureInPicture
-              disableRemotePlayback
-              aria-hidden="true"
-            >
-              {media.webm && <source src={media.webm} type={'video/webm; codecs="vp9, opus"'} />}
-              {media.mp4 && <source src={media.mp4} type="video/mp4" />}
-            </video>
-          )}
+          <div className="character-picture">
+            {media.poster && <img src={media.poster} alt={description} width={480} height={720} fetchPriority="high" />}
+            {hasVideo && !unavailable && (
+              <video
+                id="hero-talking-video"
+                ref={videoRef}
+                poster={media.poster ?? undefined}
+                preload="none"
+                playsInline
+                loop
+                disablePictureInPicture
+                disableRemotePlayback
+                aria-hidden="true"
+              >
+                {media.webm && <source src={media.webm} type={'video/webm; codecs="vp9, opus"'} />}
+                {media.mp4 && <source src={media.mp4} type="video/mp4" />}
+              </video>
+            )}
+          </div>
         </div>
         {hasVideo && !unavailable && (
           <button
@@ -176,7 +179,7 @@ export function Character({ media, name }: { media: CharacterMedia; name: string
             aria-controls="hero-talking-video"
             aria-label={soundEnabled ? "Mute character audio" : "Enable character audio"}
           >
-            {soundEnabled ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+            <SoundIcon size={14} aria-hidden="true" />
           </button>
         )}
       </div>

@@ -1,14 +1,17 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 const links = [
   { id: "about", label: "About" },
-  { id: "toolkit", label: "Toolkit" },
+  { id: "toolkit", label: "Skills" },
+  { id: "projects", label: "Work" },
   { id: "open-source", label: "Open Source" },
-  { id: "projects", label: "Projects" },
-  { id: "journey", label: "Journey" },
+  { id: "certifications", label: "Certifications" },
+  { id: "journey", label: "Experience" },
+  { id: "achievements", label: "Achievements" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -17,10 +20,11 @@ export function Navigation({ mark, name }: { mark: string; name: string | null }
   const [menuOpen, setMenuOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
-  const progress = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
+  const [visibleLinks, setVisibleLinks] = useState<readonly (typeof links)[number][]>(links);
 
   useEffect(() => {
-    const hero = document.getElementById("home");
+    setVisibleLinks(links.filter(({ id }) => document.getElementById(id)));
     const sections = ["home", ...links.map(({ id }) => id)].flatMap((id) => {
       const section = document.getElementById(id);
       return section ? [section] : [];
@@ -32,10 +36,6 @@ export function Navigation({ mark, name }: { mark: string; name: string | null }
       const marker = Math.min(window.innerHeight * 0.3, 240);
       const visible = sections.findLast((section) => section.getBoundingClientRect().top <= marker);
       setActive((ratio >= 0.995 ? sections.at(-1) : visible)?.id ?? "home");
-      if (progress.current) progress.current.style.transform = `scaleX(${Math.min(1, Math.max(0, ratio))})`;
-      if (hero && header.current) {
-        header.current.dataset.studio = String(hero.getBoundingClientRect().bottom > header.current.offsetHeight);
-      }
     }
     function schedule() {
       cancelAnimationFrame(frame);
@@ -79,7 +79,7 @@ export function Navigation({ mark, name }: { mark: string; name: string | null }
   }, [menuOpen]);
 
   return (
-    <header className="site-header" data-studio="true" ref={header} onBlur={(event) => {
+    <header className="site-header" ref={header} onBlur={(event) => {
       if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
     }}>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -89,19 +89,26 @@ export function Navigation({ mark, name }: { mark: string; name: string | null }
           <span className="brand-name">{name ?? "Engineering Portfolio"}</span>
         </a>
         <button ref={toggle} type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="site-navigation" onClick={() => setMenuOpen(!menuOpen)}>
-          {menuOpen ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
+          {menuOpen ? <X aria-hidden="true" size={19} /> : <Menu aria-hidden="true" size={19} />}
           <span className="sr-only">{menuOpen ? "Close navigation" : "Open navigation"}</span>
         </button>
         <nav className="site-nav" id="site-navigation" aria-label="Main navigation" data-open={menuOpen}>
-          {links.map(({ id, label }) => (
+          {visibleLinks.map(({ id, label }) => (
             <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} onClick={() => {
               if (menuOpen) document.getElementById(id)?.focus({ preventScroll: true });
               setMenuOpen(false);
-            }}>{label}</a>
+            }}>
+              {active === id && <motion.span
+                layoutId="navigation-indicator"
+                className="nav-indicator"
+                aria-hidden="true"
+                transition={reducedMotion ? { duration: 0 } : { type: "tween", duration: 0.32, ease: [0.22, 0.72, 0.22, 1] }}
+              />}
+              <span>{label}</span>
+            </a>
           ))}
         </nav>
       </div>
-      <div className="scroll-progress" ref={progress} aria-hidden="true" />
     </header>
   );
 }

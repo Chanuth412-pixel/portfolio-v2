@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
-export function Reveal({ children }: { children: ReactNode }) {
+export function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const element = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -12,10 +12,10 @@ export function Reveal({ children }: { children: ReactNode }) {
       if (!entry.isIntersecting) return;
       target.dataset.revealed = "true";
       observer.disconnect();
-    }, { threshold: 0.15 });
+    }, { threshold: 0.1 });
     observer.observe(target);
     return () => observer.disconnect();
   }, []);
 
-  return <div className="reveal" ref={element}>{children}</div>;
+  return <div className={`reveal ${className}`} ref={element} style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}>{children}</div>;
 }

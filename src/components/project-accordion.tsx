@@ -1,0 +1,43 @@
+"use client";
+
+import { Plus } from "lucide-react";
+import { useState, type CSSProperties, type ReactNode } from "react";
+
+type Panel = { id: string; name: string; context: string; body: ReactNode };
+
+export function ProjectAccordion({ panels }: { panels: readonly Panel[] }) {
+  const [active, setActive] = useState(panels[0]?.id);
+
+  return (
+    <div className="project-list" style={{ "--closed-panels": panels.length - 1 } as CSSProperties}>
+      {panels.map(({ id, name, context, body }, index) => {
+        const open = active === id;
+        return (
+          <article className="project" data-open={open} key={id}>
+            <h3>
+              <button
+                className="project-toggle"
+                type="button"
+                id={`project-toggle-${id}`}
+                aria-controls={`project-${id}`}
+                aria-expanded={open}
+                aria-disabled={open || undefined}
+                onClick={() => setActive(id)}
+              >
+                <span className="project-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <span className="project-heading">
+                  <span className="project-context">{context}</span>
+                  <span className="project-name">{name}</span>
+                </span>
+                <span className="project-expand" aria-hidden="true"><Plus size={17} /></span>
+              </button>
+            </h3>
+            <div className="project-panel" id={`project-${id}`} role="region" aria-labelledby={`project-toggle-${id}`} hidden={!open}>
+              {body}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  );
+}

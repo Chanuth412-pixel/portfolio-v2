@@ -1,57 +1,85 @@
 "use client";
 
-import Image from "next/image";
-import { Braces, Cloud, GitBranch, Server, Workflow } from "lucide-react";
-import { useState } from "react";
-import type { Focus, TechnologyGroup } from "@/content/portfolio";
+import { useState, type CSSProperties } from "react";
+import type { TechnologyGroup } from "@/content/portfolio";
+import { Reveal } from "./reveal";
 
-const focusIcons = { backend: Server, devops: Workflow, cloud: Cloud, "open-source": GitBranch } satisfies Record<Focus["id"], typeof Server>;
-
-export function Toolkit({ focus, technologyGroups }: { focus: readonly Focus[]; technologyGroups: readonly TechnologyGroup[] }) {
+export function Toolkit({ technologyGroups }: { technologyGroups: readonly TechnologyGroup[] }) {
   const groups = technologyGroups.filter(({ technologies }) => technologies.length > 0);
-  const [groupId, setGroupId] = useState(groups[0]?.id);
-  const [selectedId, setSelectedId] = useState(groups[0]?.technologies[0]?.id ?? focus[0]?.id);
-  const group = groups.find(({ id }) => id === groupId);
-  const items = group?.technologies ?? focus;
-  const selected = items.find(({ id }) => id === selectedId) ?? items[0];
-  if (!selected) return null;
+  const elements = groups.flatMap((group) => group.technologies.map((technology) => ({ ...technology, group })));
+  const [filter, setFilter] = useState<string | null>(null);
+  const [selected, setSelected] = useState(elements[0]?.id);
+  const active = elements.find(({ id }) => id === selected) ?? elements[0];
+  if (!active) return null;
 
   return (
     <div className="toolkit-explorer">
-      {groups.length > 0 && (
-        <div className="toolkit-filters" role="group" aria-label="Technology categories">
-          {groups.map(({ id, name, technologies }) => (
-            <button type="button" key={id} aria-pressed={groupId === id} onClick={() => {
-              setGroupId(id);
-              setSelectedId(technologies[0].id);
-            }}>{name}</button>
-          ))}
-        </div>
-      )}
+      <div className="toolkit-filters" role="group" aria-label="Skill categories">
+        <button type="button" aria-pressed={filter === null} onClick={() => setFilter(null)}>All</button>
+        {groups.map(({ id, name, tone, technologies }) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={filter === id}
+            onClick={() => {
+              setFilter(filter === id ? null : id);
+              if (filter !== id && active.group.id !== id) setSelected(technologies[0].id);
+            }}
+          >
+            <span className="filter-swatch" data-tone={tone} aria-hidden="true" />
+            {name}
+          </button>
+        ))}
+      </div>
+
       <div className="toolkit-layout">
-        <div className="toolkit-options" role="group" aria-label={group?.name ?? "Engineering interests"}>
-          {items.map((item) => {
-            const interest = focus.find(({ id }) => id === item.id);
-            const Icon = interest ? focusIcons[interest.id] : Braces;
-            const logo = "logo" in item ? item.logo : undefined;
-            return (
-              <button type="button" key={item.id} aria-pressed={selected.id === item.id} onClick={() => setSelectedId(item.id)}>
-                <span className="toolkit-logo" aria-hidden="true">
-                  <Icon size={22} strokeWidth={1.65} />
-                  {logo && <Image src={logo} alt="" width={28} height={28} loading="lazy" onLoad={({ currentTarget }) => { currentTarget.dataset.ready = "true"; }} onError={({ currentTarget }) => { currentTarget.hidden = true; }} />}
-                </span>
-                <span>{item.name}</span>
+        <Reveal>
+          <div className="periodic-grid" role="group" aria-label="Periodic table of skills">
+            {elements.map(({ id, name, symbol, group }, index) => (
+              <button
+                key={id}
+                type="button"
+                className="periodic-tile"
+                data-tone={group.tone}
+                data-dimmed={filter !== null && filter !== group.id}
+                aria-label={`${name}, ${group.name}`}
+                aria-pressed={active.id === id}
+                aria-controls="skill-inspector"
+                onMouseEnter={() => setSelected(id)}
+                onFocus={() => setSelected(id)}
+                onClick={() => setSelected(id)}
+                style={{
+                  "--delay-desktop": `${(index % 8 + Math.floor(index / 8)) * 35}ms`,
+                  "--delay-mobile": `${(index % 4 + Math.floor(index / 4)) * 35}ms`,
+                } as CSSProperties}
+              >
+                <span className="tile-number" aria-hidden="true">{index + 1}</span>
+                <strong aria-hidden="true">{symbol}</strong>
+                <span className="tile-name">{name}</span>
               </button>
-            );
-          })}
-        </div>
-        <div className="toolkit-detail" aria-live="polite" aria-atomic="true">
-          <div key={selected.id} className="detail-content">
-            <p className="eyebrow">{group?.name ?? "Area of interest"}</p>
-            <h3>{selected.name}</h3>
-            <p>{selected.description}</p>
+            ))}
           </div>
-        </div>
+        </Reveal>
+
+        <aside className="skill-inspector" id="skill-inspector" aria-label="Selected technology" aria-live="polite" aria-atomic="true">
+          <div className="skill-detail" key={active.id} style={{ "--brand-color": active.color } as CSSProperties}>
+            <div className="skill-emblem" aria-hidden="true">
+              <span>{active.symbol}</span>
+              <img
+                src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/skills/${active.id}.svg`}
+                alt=""
+                width={92}
+                height={92}
+                onError={({ currentTarget }) => { currentTarget.hidden = true; }}
+              />
+            </div>
+            <div>
+              <p className="eyebrow">{active.group.name}</p>
+              <h3>{active.name}</h3>
+              <p className="skill-description">{active.description}</p>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   );

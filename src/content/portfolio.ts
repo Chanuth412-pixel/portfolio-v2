@@ -8,12 +8,13 @@ export type Technology = {
   id: string;
   name: string;
   description: string;
-  /** Local or hosted original-color brand asset. */
-  logo?: string;
+  symbol: string;
+  color: string;
 };
 
 export type TechnologyGroup = {
   id: string;
+  tone: 1 | 2 | 3 | 4 | 5 | 6;
   name: string;
   technologies: readonly Technology[];
 };
@@ -74,7 +75,7 @@ export type Identity = { name: string | null; mark: string; role: string };
 
 type Portfolio = {
   identity: Identity;
-  hero: { title: string; accent: string; description: string };
+  hero: { title: string; accent: string; suffix: string; description: string };
   about: { title: string; accent: string; description: string };
   focus: readonly Focus[];
   technologyGroups: readonly TechnologyGroup[];
@@ -89,13 +90,13 @@ const gitHub = "https://github.com/Chanuth412-pixel";
 const upwork = "https://www.upwork.com/freelancers/~019b9c84e4a834fb9e";
 const terraformArticle = "https://dev.to/chanuth_412/agentic-pipeline-to-convert-aws-infrastructure-to-terraform-29k4";
 const freeIpaArticle = "https://dev.to/chanuth_412/running-freeipa-on-ubuntu-using-podman-part-2-step-by-step-deployment-3ngc";
-const devicon = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons";
 
 export const portfolio: Portfolio = {
   identity: { name: "Chanuth Abeynayake", mark: "CA", role: "Computer Engineering Undergraduate" },
   hero: {
     title: "Building",
-    accent: "reliable systems.",
+    accent: "reliable",
+    suffix: "systems.",
     description:
       "I’m Chanuth Abeynayake. I study Computer Engineering and work on backend software, infrastructure automation, and open source.",
   },
@@ -129,44 +130,62 @@ export const portfolio: Portfolio = {
   ],
   technologyGroups: [
     {
+      id: "languages",
+      name: "Languages",
+      tone: 1,
+      technologies: [
+        { id: "python", name: "Python", symbol: "Py", color: "#3776ab", description: "Used for AWS infrastructure discovery and clinical time-series pipelines." },
+      ],
+    },
+    {
+      id: "frontend",
+      name: "Frontend",
+      tone: 2,
+      technologies: [
+        { id: "react", name: "React", symbol: "Re", color: "#087ea4", description: "Powers the browser interface for GloveXcel’s guided rehabilitation exercises." },
+        { id: "astro", name: "Astro", symbol: "As", color: "#ff5d01", description: "Used to build and maintain the Racoona website." },
+        { id: "flutter", name: "Flutter", symbol: "Fl", color: "#02569b", description: "Used to build Agrimate’s bilingual marketplace app." },
+      ],
+    },
+    {
       id: "backend",
-      name: "Backend & data",
+      name: "Backend",
+      tone: 3,
       technologies: [
-        { id: "python", name: "Python", logo: `${devicon}/python/python-original.svg`, description: "Used for AWS infrastructure discovery and clinical time-series pipelines." },
-        { id: "node", name: "Node.js", logo: `${devicon}/nodejs/nodejs-original.svg`, description: "Runs the Express APIs that handle GloveXcel rehabilitation data and the backend for Agrimate." },
-        { id: "postgresql", name: "PostgreSQL", logo: `${devicon}/postgresql/postgresql-original.svg`, description: "Stores relational data in the GloveXcel application." },
-        { id: "mongodb", name: "MongoDB", logo: `${devicon}/mongodb/mongodb-original.svg`, description: "Stores GloveXcel’s high-volume sensor data." },
+        { id: "node", name: "Node.js", symbol: "Nd", color: "#339933", description: "Runs the Express APIs that handle GloveXcel rehabilitation data and the backend for Agrimate." },
       ],
     },
     {
-      id: "cloud",
-      name: "Cloud & automation",
+      id: "databases",
+      name: "Databases",
+      tone: 4,
       technologies: [
-        { id: "aws", name: "AWS", logo: `${devicon}/amazonwebservices/amazonwebservices-original-wordmark.svg`, description: "Infrastructure discovery and deployment for the Terraform generation system." },
-        { id: "terraform", name: "Terraform", logo: `${devicon}/terraform/terraform-original.svg`, description: "Defines generated AWS infrastructure and provisions virtual machines for the university’s internal platform." },
-        { id: "ansible", name: "Ansible", logo: `${devicon}/ansible/ansible-original.svg`, description: "Automates Kubernetes cluster setup on provisioned virtual machines." },
-        { id: "kubernetes", name: "Kubernetes", logo: `${devicon}/kubernetes/kubernetes-original.svg`, description: "The orchestration layer provisioned by the university’s internal developer platform." },
-        { id: "podman", name: "Podman", logo: `${devicon}/podman/podman-original.svg`, description: "Runs the university FreeIPA container on AlmaLinux 9." },
+        { id: "postgresql", name: "PostgreSQL", symbol: "Pg", color: "#4169e1", description: "Stores relational data in the GloveXcel application." },
+        { id: "mongodb", name: "MongoDB", symbol: "Mg", color: "#00a35c", description: "Stores GloveXcel’s high-volume sensor data." },
+        { id: "firebase", name: "Firebase", symbol: "Fb", color: "#ff9100", description: "Provides NoSQL storage for Agrimate." },
       ],
     },
     {
-      id: "applications",
-      name: "Web & mobile",
+      id: "devops-cloud",
+      name: "DevOps/Cloud",
+      tone: 5,
       technologies: [
-        { id: "react", name: "React", logo: `${devicon}/react/react-original.svg`, description: "Powers the browser interface for GloveXcel’s guided rehabilitation exercises." },
-        { id: "astro", name: "Astro", logo: `${devicon}/astro/astro-original.svg`, description: "Used to build and maintain the Racoona website." },
-        { id: "flutter", name: "Flutter", logo: `${devicon}/flutter/flutter-original.svg`, description: "Used to build Agrimate’s bilingual marketplace app." },
-        { id: "firebase", name: "Firebase", logo: `${devicon}/firebase/firebase-original.svg`, description: "Provides NoSQL storage for Agrimate." },
+        { id: "aws", name: "AWS", symbol: "Aws", color: "#ff9900", description: "Infrastructure discovery and deployment for the Terraform generation system." },
+        { id: "terraform", name: "Terraform", symbol: "Tf", color: "#7b42bc", description: "Defines generated AWS infrastructure and provisions virtual machines for the university’s internal platform." },
+        { id: "ansible", name: "Ansible", symbol: "An", color: "#a90000", description: "Automates Kubernetes cluster setup on provisioned virtual machines." },
+        { id: "kubernetes", name: "Kubernetes", symbol: "K8s", color: "#326ce5", description: "The orchestration layer provisioned by the university’s internal developer platform." },
+        { id: "podman", name: "Podman", symbol: "Pm", color: "#892ca0", description: "Runs the university FreeIPA container on AlmaLinux 9." },
       ],
     },
     {
-      id: "ml",
-      name: "Machine learning",
+      id: "tools-concepts",
+      name: "Tools/Concepts",
+      tone: 6,
       technologies: [
-        { id: "langgraph", name: "LangGraph", description: "Orchestrates the Terraform generation stages and shares state across them." },
-        { id: "ollama", name: "Ollama", description: "Runs language models used by the infrastructure generation project." },
-        { id: "pandas", name: "pandas", logo: `${devicon}/pandas/pandas-original.svg`, description: "Used in the clinical time-series research pipeline for data preparation and feature engineering." },
-        { id: "scikit-learn", name: "scikit-learn", logo: `${devicon}/scikitlearn/scikitlearn-original.svg`, description: "Part of the model development and evaluation toolkit for clinical time-series research." },
+        { id: "langgraph", name: "LangGraph", symbol: "Lg", color: "#1c3c3c", description: "Orchestrates the Terraform generation stages and shares state across them." },
+        { id: "ollama", name: "Ollama", symbol: "Ol", color: "#36383c", description: "Runs language models used by the infrastructure generation project." },
+        { id: "pandas", name: "pandas", symbol: "Pd", color: "#5b3295", description: "Used in the clinical time-series research pipeline for data preparation and feature engineering." },
+        { id: "scikit-learn", name: "scikit-learn", symbol: "Sk", color: "#f89939", description: "Part of the model development and evaluation toolkit for clinical time-series research." },
       ],
     },
   ],

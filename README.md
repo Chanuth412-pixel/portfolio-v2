@@ -36,7 +36,11 @@ Run Chrome DevTools Lighthouse in mobile mode. The portfolio targets at least 90
 
 Edit `src/content/portfolio.ts` and rebuild. Project entries support repository, live-site, and write-up links. Architecture diagrams are optional. Each diagram connection references a node ID, and each illustrative diagram carries a visible label.
 
-Pull request states are recorded as verified snapshots. Update `status` and `verifiedOn` after checking the original pull request. The website uses the saved data at build time and links to GitHub for the live state. Technology marks use pinned Devicon assets in their original colors with a local icon fallback when the asset is unavailable.
+Pull request states are recorded as verified snapshots. Update `status` and `verifiedOn` after checking the original pull request. The website uses the saved data at build time and links to GitHub for the live state. Each skill uses an SVG in `public/skills/` named after its ID. The inspector falls back to the tile symbol if its logo is unavailable.
+
+## Design and asset credits
+
+The redesign follows [cokeys90’s MIT-licensed reference implementation](https://github.com/cokeys90/portfolio-cokeys90-dev) and its notes on [Lohitha Damisetti’s portfolio reel](https://www.instagram.com/reel/Dd_rIaZC1ay/). Local technology marks come from [Devicon v2.16.0](https://github.com/devicons/devicon/tree/v2.16.0) and [Simple Icons](https://github.com/simple-icons/simple-icons). Pretendard, Instrument Serif, and JetBrains Mono use the SIL Open Font License. Notices are in [public/licenses](public/licenses).
 
 ## Character assets
 
@@ -50,9 +54,9 @@ Next.js serves `public/character/` as static files and prefixes the media URLs w
 | `talking-poster.webp` | Matching frame for startup and reduced motion |
 | `portrait.jpg` | Developer ID photograph |
 
-The hero plays the video inline with sound when the browser allows it. If sound is blocked, the video starts muted and the sound button pulses until the visitor enables audio. A click, tap, or keypress can enable audio until the visitor explicitly mutes it. Playback pauses in a hidden tab or below 35% hero visibility. Reduced motion uses the poster.
+The hero plays the video inline with sound when the browser allows it. If sound is blocked, the video starts muted and the sound button displays an extra outline until the visitor enables audio. A click, tap, or keypress can enable audio until the visitor explicitly mutes it. Playback pauses in a hidden tab or below 35% hero visibility. Reduced motion uses the poster.
 
-The delivery clips use a 480 × 720 center crop that preserves the full body through the gestures. The studio backdrop is normalized to white so it blends into the hero gradient. The 7.46-second loop keeps the original speech at its recorded speed. The opening and closing edits fall in silence, and a short fade brings the ending pose back to the opening pose. When replacing the clip, regenerate both delivery versions and the poster from the same crop and confirm the silhouette and loop at desktop and mobile sizes.
+The delivery clips use a 480 × 720 center crop that preserves the full body through the gestures. The studio backdrop is normalized to white so it blends into the hero background. The 7.46-second loop keeps the original speech at its recorded speed. The opening and closing edits fall in silence, and a short fade brings the ending pose back to the opening pose. When replacing the clip, regenerate both delivery versions and the poster from the same crop and confirm the silhouette and loop at desktop and mobile sizes.
 
 ## Deploy to GitHub Pages
 
