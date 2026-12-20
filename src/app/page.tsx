@@ -87,12 +87,35 @@ export default function Home() {
               <Reveal className="section-intro">
                 <p className="eyebrow section-label">Certifications</p>
                 <h2 id="certifications-title">Credentials <em>earned.</em></h2>
+                <a
+                  className="button button-primary certification-credly"
+                  href="https://www.credly.com/users/rahulvadisetty/badges/credly"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View all credentials on Credly <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
               </Reveal>
               <ul className="certification-list">
-                {credentials.map((title, index) => (
+                {credentials.map(({ title, certificate }, index) => (
                   <li key={title}>
                     <Reveal className="certification-row" delay={index * 90}>
                       <strong>{title}</strong>
+                      {certificate && (
+                        <div className="certification-details">
+                          <p>{certificate.issuer}</p>
+                          {certificate.dates.map((date) => <p key={date}>{date}</p>)}
+                          <a
+                            className="button button-secondary"
+                            href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/certificates/${certificate.pdf}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`View certificate for ${title}`}
+                          >
+                            View certificate <ArrowUpRight size={15} aria-hidden="true" />
+                          </a>
+                        </div>
+                      )}
                     </Reveal>
                   </li>
                 ))}

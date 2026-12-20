@@ -38,7 +38,10 @@ type Portfolio = {
   technologyGroups: readonly TechnologyGroup[];
   articles: readonly Article[];
   timeline: readonly TimelineEntry[];
-  credentials: readonly string[];
+  credentials: readonly {
+    title: string;
+    certificate?: { issuer: string; dates: readonly string[]; pdf: string };
+  }[];
   recognition: readonly RecognitionEntry[];
   contact: { label: string; url: string };
 };
@@ -181,15 +184,31 @@ export const portfolio: Portfolio = {
     { id: "wayne-state", kind: "Education", organization: "Wayne State University", title: "Master's degree, ECE", period: "2014–2015" },
   ],
   credentials: [
-    "AWS Certified Solutions Architect - Professional",
-    "AWS Security - Specialty",
-    "Certified Kubernetes Security Specialist (CKS)",
-    "Microsoft Certified: Azure AI Fundamentals",
-    "Microsoft Certified: Azure Security Engineer Associate",
-    "HashiCorp Terraform Associate",
-    "CompTIA Security+",
-    "Apache Cassandra 3.x Developer Associate",
-    "Apache Cassandra 3.x Administrator Associate",
+    {
+      title: "Certified Ethical Hacker (CEH)",
+      certificate: {
+        issuer: "EC-Council",
+        dates: ["Issued: 17 May 2024", "Renewable: 31 May 2027"],
+        pdf: "ceh.pdf",
+      },
+    },
+    {
+      title: "Certified Kubernetes Administrator (CKA)",
+      certificate: {
+        issuer: "Cloud Native Computing Foundation",
+        dates: ["Earned: 29 April 2025"],
+        pdf: "cka.pdf",
+      },
+    },
+    { title: "AWS Certified Solutions Architect - Professional" },
+    { title: "AWS Security - Specialty" },
+    { title: "Certified Kubernetes Security Specialist (CKS)" },
+    { title: "Microsoft Certified: Azure AI Fundamentals" },
+    { title: "Microsoft Certified: Azure Security Engineer Associate" },
+    { title: "HashiCorp Terraform Associate" },
+    { title: "CompTIA Security+" },
+    { title: "Apache Cassandra 3.x Developer Associate" },
+    { title: "Apache Cassandra 3.x Administrator Associate" },
   ],
   recognition: [
     { name: "CompTIA", detail: "Subject Matter Expert recognition" },
