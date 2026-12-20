@@ -33,7 +33,7 @@ export function IdCard({ portrait, identity, focus }: { portrait: string | null;
         <button
           className="id-card"
           type="button"
-          aria-label="Flip developer ID"
+          aria-label="Flip architect ID"
           aria-pressed={flipped}
           aria-describedby="id-card-description"
           data-flipped={flipped}
@@ -74,15 +74,15 @@ export function IdCard({ portrait, identity, focus }: { portrait: string | null;
           <span className="id-card-inner">
             <span className="id-face id-front" aria-hidden={flipped}>
               <span className="id-slot" aria-hidden="true" />
-              <span className="id-header"><span>{identity.mark}</span> Developer ID</span>
+              <span className="id-header"><span>{identity.mark}</span> Architect ID</span>
               {portrait && <span className="id-photo"><Image src={portrait} alt="" fill sizes="170px" /></span>}
               <span className="id-name">{identity.name ?? identity.role}</span>
               {identity.name && <span className="id-role">{identity.role}</span>}
             </span>
             <span className="id-face id-back" aria-hidden={!flipped}>
               <span className="id-slot" aria-hidden="true" />
-              <span className="id-header"><span>{identity.mark}</span> Developer ID</span>
-              <span className="id-back-label">Engineering interests</span>
+              <span className="id-header"><span>{identity.mark}</span> Architect ID</span>
+              <span className="id-back-label">Areas of focus</span>
               {focus.map(({ id, name }) => <span key={id} className="id-interest">{name}</span>)}
             </span>
           </span>
@@ -92,7 +92,7 @@ export function IdCard({ portrait, identity, focus }: { portrait: string | null;
         <RotateCcw size={13} aria-hidden="true" />
         Select to flip the ID
       </p>
-      <span className="sr-only" role="status">{flipped ? `Back of developer ID. ${focus.map(({ name }) => name).join(", ")}.` : "Front of developer ID."}</span>
+      <span className="sr-only" role="status">{flipped ? `Back of architect ID. ${focus.map(({ name }) => name).join(", ")}.` : "Front of architect ID."}</span>
     </Reveal>
   );
 }

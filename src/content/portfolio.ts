@@ -1,15 +1,14 @@
-export type Focus = {
-  id: "backend" | "devops" | "cloud" | "open-source";
-  name: string;
-  description: string;
-};
+export type Focus = { id: string; name: string; description: string };
 
-export type Technology = {
+export type Identity = { name: string; mark: string; role: string };
+
+type Technology = {
   id: string;
   name: string;
   description: string;
   symbol: string;
   color: string;
+  hasIcon?: boolean;
 };
 
 export type TechnologyGroup = {
@@ -19,59 +18,17 @@ export type TechnologyGroup = {
   technologies: readonly Technology[];
 };
 
-export type PullRequest = {
-  repository: string;
-  number: number;
-  title: string;
-  type: string;
-  status: "merged" | "open" | "closed";
-  problem: string;
-  solution: string;
-  url: string;
-  /** Date the current status was verified on GitHub (YYYY-MM-DD). */
-  verifiedOn: string;
-};
-
-export type ArchitectureNode = {
-  id: string;
-  name: string;
-  kind: "interface" | "service" | "data" | "pipeline" | "infrastructure";
-  description: string;
-};
-
-export type Architecture = {
-  title: string;
-  illustrative: boolean;
-  nodes: readonly ArchitectureNode[];
-  connections: readonly { from: string; to: string; label: string }[];
-};
-
-export type Project = {
-  id: string;
-  name: string;
-  summary: string;
-  context: string;
-  problem: string;
-  implementation: string;
-  decisions: readonly string[];
-  technologies: readonly string[];
-  repositoryUrl?: string;
-  demoUrl?: string;
-  article?: { label: string; url: string };
-  architecture?: Architecture;
-};
+export type Article = { id: string; title: string; topic: string; url: string };
 
 export type TimelineEntry = {
   id: string;
-  kind: "Experience" | "Education" | "Certification";
+  kind: "Experience" | "Education";
   organization: string;
   title: string;
-  period?: string;
-  description?: string;
-  evidence?: string;
+  period: string;
 };
 
-export type Identity = { name: string | null; mark: string; role: string };
+export type RecognitionEntry = { name: string; detail: string };
 
 type Portfolio = {
   identity: Identity;
@@ -79,312 +36,166 @@ type Portfolio = {
   about: { title: string; accent: string; description: string };
   focus: readonly Focus[];
   technologyGroups: readonly TechnologyGroup[];
-  contributions: readonly PullRequest[];
-  projects: readonly Project[];
+  articles: readonly Article[];
   timeline: readonly TimelineEntry[];
-  achievements: readonly { name: string; result: string }[];
-  contact: { email: string | null; links: readonly { label: string; url: string }[] };
+  credentials: readonly string[];
+  recognition: readonly RecognitionEntry[];
+  contact: { label: string; url: string };
 };
 
-const gitHub = "https://github.com/Chanuth412-pixel";
-const upwork = "https://www.upwork.com/freelancers/~019b9c84e4a834fb9e";
-const terraformArticle = "https://dev.to/chanuth_412/agentic-pipeline-to-convert-aws-infrastructure-to-terraform-29k4";
-const freeIpaArticle = "https://dev.to/chanuth_412/running-freeipa-on-ubuntu-using-podman-part-2-step-by-step-deployment-3ngc";
-
 export const portfolio: Portfolio = {
-  identity: { name: "Chanuth Abeynayake", mark: "CA", role: "Computer Engineering Undergraduate" },
+  identity: { name: "Rahul Vadisetty", mark: "RV", role: "Cloud, AI & Cybersecurity Architect" },
   hero: {
-    title: "Building",
-    accent: "reliable",
+    title: "Architecting",
+    accent: "secure, intelligent",
     suffix: "systems.",
-    description:
-      "I’m Chanuth Abeynayake. I study Computer Engineering and work on backend software, infrastructure automation, and open source.",
+    description: "Secure digital transformation, automation, governance, and scalable enterprise platforms.",
   },
   about: {
-    title: "The engineer",
+    title: "The architect",
     accent: "behind the work.",
     description:
-      "I study Computer Engineering at the University of Peradeniya. My work spans freelance development, university infrastructure, and open-source contributions. I’m especially interested in how services are built, deployed, and maintained.",
+      "Over 11 years of experience in cloud, AI, cybersecurity and enterprise architecture, focused on secure digital transformation, automation, governance and scalable enterprise platforms.",
   },
   focus: [
     {
-      id: "backend",
-      name: "Backend development",
-      description: "Services, APIs, and the data models that connect them.",
-    },
-    {
-      id: "devops",
-      name: "DevOps",
-      description: "Repeatable builds, automated deployments, and feedback from running software.",
-    },
-    {
       id: "cloud",
-      name: "Cloud infrastructure",
-      description: "How services are provisioned, run, and observed in the cloud.",
+      name: "Cloud architecture",
+      description: "Scalable enterprise platforms and secure digital transformation.",
     },
     {
-      id: "open-source",
-      name: "Open source",
-      description: "Working in the open through issues, small patches, and code review.",
+      id: "ai",
+      name: "AI architecture",
+      description: "Agentic AI, generative AI, and AIOps.",
+    },
+    {
+      id: "security",
+      name: "Cybersecurity",
+      description: "Cloud security, AI/ML security, and DevSecOps.",
+    },
+    {
+      id: "governance",
+      name: "Governance",
+      description: "Responsible AI, data governance, and enterprise architecture.",
     },
   ],
   technologyGroups: [
     {
-      id: "languages",
-      name: "Languages",
+      id: "cloud",
+      name: "Cloud Platforms",
       tone: 1,
       technologies: [
-        { id: "python", name: "Python", symbol: "Py", color: "#3776ab", description: "Used for AWS infrastructure discovery and clinical time-series pipelines." },
+        { id: "aws", name: "AWS", symbol: "Aws", color: "#ad5b00", hasIcon: true, description: "Cloud infrastructure, architecture, and security on Amazon Web Services." },
+        { id: "azure", name: "Microsoft Azure", symbol: "Az", color: "#005ca9", description: "Microsoft’s cloud platform for infrastructure, security, and AI services." },
+        { id: "google-cloud", name: "Google Cloud", symbol: "Gc", color: "#185abc", description: "Google’s cloud platform for infrastructure, data, and AI services." },
       ],
     },
     {
-      id: "frontend",
-      name: "Frontend",
+      id: "infrastructure",
+      name: "Infrastructure & Delivery",
       tone: 2,
       technologies: [
-        { id: "react", name: "React", symbol: "Re", color: "#087ea4", description: "Powers the browser interface for GloveXcel’s guided rehabilitation exercises." },
-        { id: "astro", name: "Astro", symbol: "As", color: "#ff5d01", description: "Used to build and maintain the Racoona website." },
-        { id: "flutter", name: "Flutter", symbol: "Fl", color: "#02569b", description: "Used to build Agrimate’s bilingual marketplace app." },
+        { id: "kubernetes", name: "Kubernetes", symbol: "K8s", color: "#326ce5", hasIcon: true, description: "Orchestration for deploying and operating containerized workloads." },
+        { id: "terraform", name: "Terraform", symbol: "Tf", color: "#7b42bc", hasIcon: true, description: "Infrastructure as code for repeatable provisioning and management." },
+        { id: "devsecops", name: "DevSecOps", symbol: "Ds", color: "#384e68", description: "Security practices integrated into software delivery and operations." },
       ],
     },
     {
-      id: "backend",
-      name: "Backend",
+      id: "security",
+      name: "Security",
       tone: 3,
       technologies: [
-        { id: "node", name: "Node.js", symbol: "Nd", color: "#339933", description: "Runs the Express APIs that handle GloveXcel rehabilitation data and the backend for Agrimate." },
+        { id: "cloud-security", name: "Cloud Security", symbol: "Cs", color: "#38634a", description: "Protecting cloud infrastructure, identities, data, and workloads." },
+        { id: "ai-ml-security", name: "AI/ML Security", symbol: "Am", color: "#3b4b85", description: "Securing models, data, and machine learning workflows." },
+        { id: "secai", name: "SecAI", symbol: "Sa", color: "#604b84", description: "Security considerations for AI systems and their use in cybersecurity." },
       ],
     },
     {
-      id: "databases",
-      name: "Databases",
+      id: "ai",
+      name: "AI & Operations",
       tone: 4,
       technologies: [
-        { id: "postgresql", name: "PostgreSQL", symbol: "Pg", color: "#4169e1", description: "Stores relational data in the GloveXcel application." },
-        { id: "mongodb", name: "MongoDB", symbol: "Mg", color: "#00a35c", description: "Stores GloveXcel’s high-volume sensor data." },
-        { id: "firebase", name: "Firebase", symbol: "Fb", color: "#ff9100", description: "Provides NoSQL storage for Agrimate." },
+        { id: "agentic-ai", name: "Agentic AI", symbol: "Ag", color: "#734078", description: "AI agents that plan and act toward goals within defined constraints." },
+        { id: "generative-ai", name: "Generative AI", symbol: "Ga", color: "#554c88", description: "Models that generate content such as text, code, and images." },
+        { id: "aiops", name: "AIOps", symbol: "Ao", color: "#286273", description: "Applying AI to IT operations, observability, and automation." },
       ],
     },
     {
-      id: "devops-cloud",
-      name: "DevOps/Cloud",
+      id: "data-governance",
+      name: "Data & Governance",
       tone: 5,
       technologies: [
-        { id: "aws", name: "AWS", symbol: "Aws", color: "#ff9900", description: "Infrastructure discovery and deployment for the Terraform generation system." },
-        { id: "terraform", name: "Terraform", symbol: "Tf", color: "#7b42bc", description: "Defines generated AWS infrastructure and provisions virtual machines for the university’s internal platform." },
-        { id: "ansible", name: "Ansible", symbol: "An", color: "#a90000", description: "Automates Kubernetes cluster setup on provisioned virtual machines." },
-        { id: "kubernetes", name: "Kubernetes", symbol: "K8s", color: "#326ce5", description: "The orchestration layer provisioned by the university’s internal developer platform." },
-        { id: "podman", name: "Podman", symbol: "Pm", color: "#892ca0", description: "Runs the university FreeIPA container on AlmaLinux 9." },
+        { id: "data-governance", name: "Data Governance", symbol: "Dg", color: "#725622", description: "Policies and accountability for the quality, access, and use of data." },
+        { id: "cassandra", name: "Apache Cassandra", symbol: "Ca", color: "#23677b", description: "A distributed database designed for availability and horizontal scaling." },
+        { id: "responsible-ai", name: "Responsible AI", symbol: "Ra", color: "#46542e", description: "Governance and oversight of AI with attention to fairness, transparency, and accountability." },
       ],
     },
     {
-      id: "tools-concepts",
-      name: "Tools/Concepts",
+      id: "architecture",
+      name: "Architecture",
       tone: 6,
       technologies: [
-        { id: "langgraph", name: "LangGraph", symbol: "Lg", color: "#1c3c3c", description: "Orchestrates the Terraform generation stages and shares state across them." },
-        { id: "ollama", name: "Ollama", symbol: "Ol", color: "#36383c", description: "Runs language models used by the infrastructure generation project." },
-        { id: "pandas", name: "pandas", symbol: "Pd", color: "#5b3295", description: "Used in the clinical time-series research pipeline for data preparation and feature engineering." },
-        { id: "scikit-learn", name: "scikit-learn", symbol: "Sk", color: "#f89939", description: "Part of the model development and evaluation toolkit for clinical time-series research." },
+        { id: "platform-engineering", name: "Platform Engineering", symbol: "Pe", color: "#3d566d", description: "Designing shared platforms and tooling to support software delivery and operations." },
+        { id: "enterprise-architecture", name: "Enterprise Architecture", symbol: "Ea", color: "#52435e", description: "Aligning technology, data, and platforms with enterprise goals." },
       ],
     },
   ],
-  contributions: [
+  articles: [
     {
-      repository: "pypa/build",
-      number: 1283,
-      title: "Fix troubleshooting hint when build isolation is disabled",
-      type: "CLI fix",
-      status: "merged",
-      problem: "When build isolation was disabled and a backend was missing, the troubleshooting hint recommended an incompatible flag.",
-      solution: "Passed the isolation setting into the error handler, limited the hint to valid flags, and updated the regression tests.",
-      url: "https://github.com/pypa/build/pull/1283",
-      verifiedOn: "2026-11-25",
+      id: "ai-research-journey",
+      title: "Research Journey in AI and Innovation",
+      topic: "AI research",
+      url: "https://lnkd.in/ePAUf9Ac",
     },
     {
-      repository: "terrakube-io/terrakube",
-      number: 3922,
-      title: "fix(ui): correctly remove trailing .git from repository URLs",
-      type: "UI fix",
-      status: "merged",
-      problem: "URL formatting could remove .git from a hostname or the middle of a repository name.",
-      solution: "Restricted removal to the URL suffix and added regression tests for GitHub Pages, Gitea, and repository names containing .git.",
-      url: "https://github.com/terrakube-io/terrakube/pull/3922",
-      verifiedOn: "2026-11-25",
+      id: "cloud-native-agentic-ai",
+      title: "Unlocking the Power of Agentic AI in Cloud-Native Architectures",
+      topic: "Cloud-native architecture",
+      url: "https://lnkd.in/ebSukmSJ",
     },
     {
-      repository: "grafana/loki",
-      number: 26723,
-      title: "fix(logcli): return format output write errors",
-      type: "CLI fix",
-      status: "open",
-      problem: "LogCLI’s formatting path could fail to surface output write errors.",
-      solution: "Proposes returning write errors from the formatter so callers can handle them.",
-      url: "https://github.com/grafana/loki/pull/26723",
-      verifiedOn: "2026-11-25",
+      id: "agentic-ai-cloud-computing",
+      title: "Agentic AI and Cloud Computing",
+      topic: "Cloud computing",
+      url: "https://lnkd.in/eb4vXAbj",
     },
     {
-      repository: "kubescape/kubescape",
-      number: 5741,
-      title: "fix(policy): return an error when no test cases are found",
-      type: "Policy test fix",
-      status: "open",
-      problem: "The policy test command could complete without reporting that it found zero test cases.",
-      solution: "Proposes reporting an error when no test cases are found.",
-      url: "https://github.com/kubescape/kubescape/pull/5741",
-      verifiedOn: "2026-11-25",
-    },
-  ],
-  projects: [
-    {
-      id: "kubesmith",
-      name: "Peracom Web Services",
-      context: "University infrastructure",
-      summary: "A self-service platform for provisioning Kubernetes clusters on Proxmox VE.",
-      problem: "Provisioning virtual machines and configuring Kubernetes clusters required separate manual steps.",
-      implementation: "Built an internal developer platform around a FastAPI service and web dashboard. Terraform provisions virtual machines in Proxmox VE, and Ansible configures Kubernetes. Prometheus and Grafana support monitoring and alerting.",
-      decisions: ["Assign virtual machine lifecycle and cluster configuration to separate tools, Terraform and Ansible."],
-      technologies: ["Proxmox VE", "Terraform", "Ansible", "Kubernetes", "FastAPI", "Prometheus", "Grafana"],
-      repositoryUrl: "https://github.com/IsharaEkanayaka/kubesmith",
-      architecture: {
-        title: "Cluster provisioning path",
-        illustrative: true,
-        nodes: [
-          { id: "dashboard", name: "Web Dashboard", kind: "interface", description: "The self-service interface for managing cluster requests." },
-          { id: "api", name: "FastAPI", kind: "service", description: "Coordinates provisioning and exposes management operations to the dashboard." },
-          { id: "terraform", name: "Terraform", kind: "pipeline", description: "Manages the lifecycle of virtual machines in Proxmox VE." },
-          { id: "ansible", name: "Ansible", kind: "pipeline", description: "Configures Kubernetes on the provisioned virtual machines." },
-          { id: "proxmox", name: "Proxmox VE", kind: "infrastructure", description: "Hosts the virtual machines provisioned for each cluster." },
-          { id: "kubernetes", name: "Kubernetes", kind: "infrastructure", description: "The cluster configured and managed by the platform." },
-        ],
-        connections: [
-          { from: "dashboard", to: "api", label: "HTTP" },
-          { from: "api", to: "terraform", label: "VM provisioning" },
-          { from: "terraform", to: "proxmox", label: "VM lifecycle" },
-          { from: "api", to: "ansible", label: "Cluster setup" },
-          { from: "ansible", to: "kubernetes", label: "Configuration" },
-        ],
-      },
+      id: "ethics-of-ai-agents",
+      title: "The Ethics of AI Agents",
+      topic: "AI ethics",
+      url: "https://lnkd.in/eiHPS43W",
     },
     {
-      id: "tf-agent",
-      name: "AI-Powered Infrastructure Generation",
-      context: "Freelance client work",
-      summary: "A multi-agent workflow that turns discovered AWS infrastructure into Terraform.",
-      problem: "Existing AWS deployments take time to document and translate into reusable infrastructure code.",
-      implementation: "A Python discovery step collects AWS resource configuration and relationships. A LangGraph workflow uses language models and retrieval-augmented generation to produce Terraform, with a validation step before delivery.",
-      decisions: ["Derive resource relationships from AWS identifiers and split the generation stages into network, security, compute, and data.", "Support import mode for existing resources and clone mode for reusable configuration."],
-      technologies: ["Python", "LangGraph", "Ollama", "AWS", "Terraform"],
-      repositoryUrl: `${gitHub}/tf-agent/tree/main/tf%20agent`,
-      article: { label: "Technical write-up", url: terraformArticle },
-      architecture: {
-        title: "Infrastructure generation workflow",
-        illustrative: true,
-        nodes: [
-          { id: "aws", name: "AWS", kind: "infrastructure", description: "The existing environment scanned for resource configuration and real identifiers." },
-          { id: "discovery", name: "Python discovery", kind: "service", description: "Scans resources using boto3 and compiles their relationships into a graph." },
-          { id: "graph", name: "LangGraph", kind: "pipeline", description: "Runs the staged generation workflow, carrying resource metadata and progress forward." },
-          { id: "validation", name: "Terraform validation", kind: "pipeline", description: "Checks the generated Terraform and makes validation feedback available to the workflow." },
-        ],
-        connections: [
-          { from: "aws", to: "discovery", label: "Resource metadata" },
-          { from: "discovery", to: "graph", label: "Resource graph" },
-          { from: "graph", to: "validation", label: "Generated Terraform" },
-        ],
-      },
-    },
-    {
-      id: "glovexcel",
-      name: "GloveXcel",
-      context: "University project",
-      summary: "A wearable glove and browser application for guided hand rehabilitation at home.",
-      problem: "Home exercises need a way to capture finger movement and share session progress remotely.",
-      implementation: "ESP32 firmware filters finger sensor readings and sends them to the browser over Bluetooth Low Energy. A React interface visualizes movement and records sessions through Node.js and Express APIs.",
-      decisions: ["Use BLE to transmit readings with lower power requirements.", "Use MongoDB for high-volume sensor data and PostgreSQL for relational records."],
-      technologies: ["ESP32", "Bluetooth LE", "React", "Node.js", "PostgreSQL", "MongoDB", "AWS"],
-      repositoryUrl: "https://github.com/cepdnaclk/e21-3yp-GloveXcel",
-      architecture: {
-        title: "Rehabilitation data flow",
-        illustrative: true,
-        nodes: [
-          { id: "glove", name: "ESP32 glove", kind: "infrastructure", description: "Filters finger movement readings and streams them over Bluetooth Low Energy." },
-          { id: "browser", name: "React interface", kind: "interface", description: "Shows guided exercises and visualizes movement in the browser." },
-          { id: "api", name: "Express API", kind: "service", description: "Processes session data through asynchronous Node.js APIs." },
-          { id: "mongo", name: "MongoDB", kind: "data", description: "Stores high-volume sensor readings." },
-          { id: "postgres", name: "PostgreSQL", kind: "data", description: "Stores relational application data." },
-        ],
-        connections: [
-          { from: "glove", to: "browser", label: "BLE readings" },
-          { from: "browser", to: "api", label: "Session data" },
-          { from: "api", to: "mongo", label: "Sensor data" },
-          { from: "api", to: "postgres", label: "Relational data" },
-        ],
-      },
-    },
-    {
-      id: "freeipa",
-      name: "FreeIPA Identity Migration",
-      context: "University infrastructure",
-      summary: "A migration from legacy OpenLDAP to centralized identity management.",
-      problem: "The university’s legacy OpenLDAP setup needed a centralized identity management system.",
-      implementation: "Migrated the directory to FreeIPA, running it in Podman on AlmaLinux 9. Used Keycloak and Google Workspace for single sign-on.",
-      decisions: ["Use Podman after encountering Docker compatibility issues with cgroups v2."],
-      technologies: ["FreeIPA", "OpenLDAP", "Podman", "AlmaLinux", "Keycloak"],
-      article: { label: "Deployment guide", url: freeIpaArticle },
-    },
-    {
-      id: "agrimate",
-      name: "Agrimate",
-      context: "Mobile marketplace",
-      summary: "A bilingual marketplace connecting farmers directly with customers.",
-      problem: "Farmers needed a direct sales channel with support for crop care guidance and delivery routing.",
-      implementation: "Built a Flutter app with a Node.js backend and Firebase storage. Combined weather forecasts and crop growth stages to generate localized care precautions.",
-      decisions: ["Use a greedy nearest-neighbor heuristic to generate delivery routes."],
-      technologies: ["Flutter", "Node.js", "Firebase", "OpenWeather"],
-      repositoryUrl: `${gitHub}/agrimate`,
-      article: { label: "Project write-up", url: "https://realworldsolutions-chan.blogspot.com/2025/10/making-marketplace-for-farmers-and.html" },
-    },
-    {
-      id: "clinical-research",
-      name: "Clinical Time-Series Prediction",
-      context: "Ongoing undergraduate research",
-      summary: "Supervised research on machine learning for multivariate clinical time series.",
-      problem: "Clinical time-series prediction requires comparing sampling intervals and evaluating performance across patients.",
-      implementation: "Developing pipelines for temporal feature engineering, data imputation, event labelling, and patient-wise validation. Comparing 30-, 60-, and 120-minute sampling intervals under the supervision of Dr. Upul Jayasinghe.",
-      decisions: ["Compare AUROC and AUPRC alongside positive predictive value, sensitivity, and false-alarm rates."],
-      technologies: ["Python", "pandas", "NumPy", "scikit-learn", "XGBoost", "LightGBM"],
-    },
-    {
-      id: "racoona",
-      name: "Racoona Website",
-      context: "Freelance client work",
-      summary: "An Astro website with contact forms and email delivery.",
-      problem: "The client needed maintainable static pages and a working inquiry flow.",
-      implementation: "Developed and maintained the Astro pages and integrated contact forms with Web3Forms and email delivery through Spacemail.",
-      decisions: [],
-      technologies: ["Astro", "JavaScript", "HTML", "CSS", "Web3Forms", "Spacemail"],
-      repositoryUrl: `${gitHub}/racoona/tree/main/racoona-web`,
-      demoUrl: "https://racoona.ai/",
+      id: "generative-ai-agents",
+      title: "How Generative AI is Powering the Next Generation of AI Agents",
+      topic: "Generative AI",
+      url: "https://lnkd.in/edKhnhc5",
     },
   ],
   timeline: [
-    { id: "freelance", kind: "Experience", organization: "Upwork", title: "Freelance development", description: "Client projects include a Terraform generation workflow for AWS infrastructure and an Astro website with an inquiry flow." },
-    { id: "university-infrastructure", kind: "Experience", organization: "University of Peradeniya", title: "University infrastructure projects", description: "Worked on an internal Kubernetes provisioning platform and a migration from OpenLDAP to FreeIPA." },
-    { id: "university", kind: "Education", organization: "University of Peradeniya", title: "Computer Engineering", period: "Undergraduate", description: "Current GPA of 3.70, as listed on the résumé." },
-    { id: "aws-essentials", kind: "Certification", organization: "Amazon Web Services", title: "AWS Cloud Technical Essentials", period: "November 2026", evidence: "https://www.coursera.org/account/accomplishments/verify/W9WC2AQTCH38" },
-    { id: "learning-algorithms", kind: "Certification", organization: "DeepLearning.AI and Stanford University", title: "Advanced Learning Algorithms", period: "December 2024", evidence: "https://www.coursera.org/account/accomplishments/verify/D0Z4F1Z3V3RN" },
+    { id: "gia", kind: "Experience", organization: "GIA", title: "Cloud AI Architect, Governance Director, Head of AI", period: "July 2025 – Present" },
+    { id: "comptia", kind: "Experience", organization: "CompTIA", title: "Senior Subject Matter Expert (SecAI+ and AgentOps)", period: "May 2025 – Present" },
+    { id: "us-bank", kind: "Experience", organization: "U.S. Bank", title: "Cloud AI Architect and Cloud Security Architect", period: "March 2023 – May 2025" },
+    { id: "nexo-global", kind: "Experience", organization: "Nexo Global Inc", title: "Enterprise Architect", period: "March 2016 – March 2023" },
+    { id: "united-it", kind: "Experience", organization: "United IT Technical Service", title: "System Analyst", period: "January 2011 – July 2015" },
+    { id: "wayne-state", kind: "Education", organization: "Wayne State University", title: "Master's degree, ECE", period: "2014–2015" },
   ],
-  achievements: [
-    { name: "SLASSCOM Xcelerate Inter-University Hackathon 2026", result: "Team leader · Top 12 finalist" },
-    { name: "SLIIT CodeFest 2026 · Innov IoT", result: "Team leader · Top 10 finalist" },
-    { name: "SLT CodeBlast 2025", result: "Team leader · Top 10 finalist" },
+  credentials: [
+    "AWS Certified Solutions Architect - Professional",
+    "AWS Security - Specialty",
+    "Certified Kubernetes Security Specialist (CKS)",
+    "Microsoft Certified: Azure AI Fundamentals",
+    "Microsoft Certified: Azure Security Engineer Associate",
+    "HashiCorp Terraform Associate",
+    "CompTIA Security+",
+    "Apache Cassandra 3.x Developer Associate",
+    "Apache Cassandra 3.x Administrator Associate",
   ],
-  contact: {
-    email: "chanuth412@gmail.com",
-    links: [
-      { label: "GitHub", url: gitHub },
-      { label: "LinkedIn", url: "https://www.linkedin.com/in/chanuth-abeynayake-459a95235" },
-      { label: "Upwork", url: upwork },
-    ],
-  },
+  recognition: [
+    { name: "CompTIA", detail: "Subject Matter Expert recognition" },
+    { name: "ICISAS 2025", detail: "Conference participation" },
+    { name: "Claro Top 100 Awards", detail: "Featured nominee" },
+    { name: "Kubernetes and cloud-native communities", detail: "Community participation" },
+  ],
+  contact: { label: "LinkedIn", url: "https://www.linkedin.com/in/rahulv91/" },
 };

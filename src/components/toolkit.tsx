@@ -65,13 +65,13 @@ export function Toolkit({ technologyGroups }: { technologyGroups: readonly Techn
           <div className="skill-detail" key={active.id} style={{ "--brand-color": active.color } as CSSProperties}>
             <div className="skill-emblem" aria-hidden="true">
               <span>{active.symbol}</span>
-              <img
+              {active.hasIcon && <img
                 src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/skills/${active.id}.svg`}
                 alt=""
                 width={92}
                 height={92}
                 onError={({ currentTarget }) => { currentTarget.hidden = true; }}
-              />
+              />}
             </div>
             <div>
               <p className="eyebrow">{active.group.name}</p>

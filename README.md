@@ -1,68 +1,45 @@
-# Chanuth Abeynayake · Engineering Portfolio
+﻿# Rahul Vadisetty · Professional Portfolio
 
-A static Next.js portfolio built with TypeScript, Tailwind CSS, Motion, and Lucide. The site can be deployed from the `out/` directory.
+Rahul Vadisetty is a Cloud, AI & Cybersecurity Architect. This static Next.js portfolio uses TypeScript, Tailwind CSS, Motion, and Lucide.
 
-## Run locally
+## Development
 
-Use Node.js 20.9 or later. Install with `npm ci` when `package-lock.json` exists, or use `npm install` to create it on the first install.
+Use Node.js 20.9 or later.
 
 ```sh
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000` for development. Build and serve the production export for browser and Lighthouse checks.
+Open http://localhost:3000. To check types and create a production export, run the following commands.
 
 ```sh
-npm run build
 npm run typecheck
+npm run build
 ```
 
-The production build expects a `/port/` URL prefix. To preview it locally, copy the contents of `out/` into a `port/` subdirectory of a temporary preview directory. From that temporary parent directory, run `npx --yes serve . --listen 4173` and open `http://localhost:4173/port/`.
+Production uses the `/portfolio-v2` base path. To preview the export, place the contents of `out/` in a `portfolio-v2/` subdirectory of a directory served by a local static server.
 
-Run Chrome DevTools Lighthouse in mobile mode. The portfolio targets at least 90 for performance and 95 for accessibility. Record the actual scores from the production export. Confirm keyboard navigation, the ID card, toolkit, project disclosures, diagram buttons, copied email, and résumé download. Check the smallest supported viewport for horizontal scrolling. On desktop and mobile, verify the talking loop, muted autoplay fallback, and keyboard sound control. Scroll until less than 35% of the hero is visible and confirm playback pauses. Scroll back to confirm it resumes from the same point. Check the poster with reduced motion enabled.
-
-## Project structure
+## Content and assets
 
 | Path | Purpose |
 | --- | --- |
-| `src/app/` | Page layout, metadata, and site styles |
-| `src/components/` | Hero playback, navigation, ID card, toolkit, work showcase, diagrams, and contact controls |
-| `src/content/portfolio.ts` | Typed biography, skills, projects, contribution snapshots, timeline, and contact links |
-| `src/content/media.ts` | Source media discovery and browser URL mapping |
-| `public/character/` | Supplied images and videos, plus optional web encodes |
-| `public/resume.pdf` | The original PDF offered by the résumé download link |
+| `src/content/portfolio.ts` | Profile, skills, articles, career timeline, earned credentials, recognition, and LinkedIn contact |
+| `src/app/` | Page layout, metadata, and styles |
+| `src/components/` | Navigation, hero playback, ID card, skills table, article accordion, timeline, and recognition gallery |
+| `public/character/portrait.webp` | Rahul’s ID card portrait |
+| `public/character/talking.webm` | Hero video |
+| `public/character/talking-optimized.mp4` | Hero video fallback |
+| `public/character/talking-poster.webp` | Hero poster for startup and reduced motion |
 
-## Update content
+Edit the content file and rebuild. The article accordion links to the original articles. Skills with a local logo use the matching SVG in `public/skills/`. Other skills display their tile symbol in the inspector.
 
-Edit `src/content/portfolio.ts` and rebuild. Project entries support repository, live-site, and write-up links. Architecture diagrams are optional. Each diagram connection references a node ID, and each illustrative diagram carries a visible label.
+The hero falls back to muted playback when the browser blocks audio. Playback pauses when the tab is hidden or the hero drops below 35% visibility. Reduced motion uses the poster.
 
-Pull request states are recorded as verified snapshots. Update `status` and `verifiedOn` after checking the original pull request. The website uses the saved data at build time and links to GitHub for the live state. Each skill uses an SVG in `public/skills/` named after its ID. The inspector falls back to the tile symbol if its logo is unavailable.
+## Deployment
 
-## Design and asset credits
+The GitHub Pages workflow builds and publishes `out/` after a push to `main`. Select **GitHub Actions** as the Pages source in the repository settings.
 
-The redesign follows [cokeys90’s MIT-licensed reference implementation](https://github.com/cokeys90/portfolio-cokeys90-dev) and its notes on [Lohitha Damisetti’s portfolio reel](https://www.instagram.com/reel/Dd_rIaZC1ay/). Local technology marks come from [Devicon v2.16.0](https://github.com/devicons/devicon/tree/v2.16.0) and [Simple Icons](https://github.com/simple-icons/simple-icons). Pretendard, Instrument Serif, and JetBrains Mono use the SIL Open Font License. Notices are in [public/licenses](public/licenses).
+## Credits
 
-## Character assets
-
-Next.js serves `public/character/` as static files and prefixes the media URLs with `/port` in production.
-
-| File in `public/character/` | Role |
-| --- | --- |
-| `talking.mp4` | Original 1280 × 720 source video |
-| `talking.webm` | VP9 and Opus delivery copy |
-| `talking-optimized.mp4` | Fast-start H.264 and AAC fallback |
-| `talking-poster.webp` | Matching frame for startup and reduced motion |
-| `portrait.jpg` | Developer ID photograph |
-
-The hero plays the video inline with sound when the browser allows it. If sound is blocked, the video starts muted and the sound button displays an extra outline until the visitor enables audio. A click, tap, or keypress can enable audio until the visitor explicitly mutes it. Playback pauses in a hidden tab or below 35% hero visibility. Reduced motion uses the poster.
-
-The delivery clips use a 480 × 720 center crop that preserves the full body through the gestures. The studio backdrop is normalized to white so it blends into the hero background. The 7.46-second loop keeps the original speech at its recorded speed. The opening and closing edits fall in silence, and a short fade brings the ending pose back to the opening pose. When replacing the clip, regenerate both delivery versions and the poster from the same crop and confirm the silhouette and loop at desktop and mobile sizes.
-
-## Deploy to GitHub Pages
-
-1. Include `package-lock.json` in the repository. If needed, run `npm install` locally to generate it. The workflow uses `npm ci` on Node.js 24.
-2. In the repository settings, open **Pages** and select **GitHub Actions** as the source under **Build and deployment**.
-3. Push the project files to `main`. The workflow builds and publishes the `out/` directory, including `public/character/` and `public/resume.pdf`.
-4. Once the workflow succeeds, open the [portfolio on GitHub Pages](https://chanuth412-pixel.github.io/port/) and verify the talking video, résumé download, and fonts.
-
-Next.js applies `/port` to production framework assets. The same base path prefixes the local media URLs. Development uses the root path.
+The design is based on cokeys90’s MIT-licensed portfolio reference. Technology marks come from Devicon and Simple Icons. Pretendard, Instrument Serif, and JetBrains Mono use the SIL Open Font License. See [license notices](public/licenses).

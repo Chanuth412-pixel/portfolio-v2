@@ -6,8 +6,6 @@ const assetFiles = {
   "talking.webm": ["character/talking.webm"],
   "talking-poster.webp": ["character/talking-poster.webp"],
   "portrait.webp": ["character/portrait.webp"],
-  "portrait.jpg": ["character/portrait.jpg"],
-  "resume.pdf": ["resume.pdf"],
 } as const;
 
 type AssetName = keyof typeof assetFiles;
@@ -24,13 +22,12 @@ function mediaUrl(name: AssetName) {
   return file ? `${basePath}/${file}` : null;
 }
 
-export function getPortfolioMedia(): { character: CharacterMedia | null; portrait: string | null; resume: string | null } {
+export function getPortfolioMedia(): { character: CharacterMedia | null; portrait: string | null } {
   const mp4 = mediaUrl("talking-optimized.mp4");
   const webm = mediaUrl("talking.webm");
   const poster = mediaUrl("talking-poster.webp");
   return {
     character: mp4 || webm || poster ? { mp4, webm, poster } : null,
-    portrait: mediaUrl("portrait.webp") ?? mediaUrl("portrait.jpg"),
-    resume: mediaUrl("resume.pdf"),
+    portrait: mediaUrl("portrait.webp"),
   };
 }

@@ -23,8 +23,6 @@ export function Timeline({ entries }: { entries: readonly TimelineEntry[] }) {
             <Reveal className="timeline-card" delay={80}>
               <h3>{entry.title}</h3>
               <p className="timeline-organization">{entry.organization}</p>
-              {entry.description && <p>{entry.description}</p>}
-              {entry.evidence && <a className="text-link" href={entry.evidence}>View credential<span className="sr-only"> for {entry.title}</span></a>}
             </Reveal>
           </li>
         ))}

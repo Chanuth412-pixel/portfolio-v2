@@ -2,9 +2,10 @@
 
 import { motion, useMotionValue, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import type { RecognitionEntry } from "@/content/portfolio";
 import { Reveal } from "./reveal";
 
-export function Achievements({ entries }: { entries: readonly { name: string; result: string }[] }) {
+export function Recognition({ entries }: { entries: readonly RecognitionEntry[] }) {
   const section = useRef<HTMLElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLUListElement>(null);
@@ -44,33 +45,28 @@ export function Achievements({ entries }: { entries: readonly { name: string; re
   return (
     <section
       className="section achievements-section"
-      id="achievements"
+      id="recognition"
       ref={section}
       data-pinned={pinned}
-      aria-labelledby="achievements-title"
+      aria-labelledby="recognition-title"
       tabIndex={-1}
     >
       <div className="achievement-sticky">
         <Reveal className="shell section-intro">
-          <p className="eyebrow section-label">Achievements</p>
-          <h2 id="achievements-title">Proud <em>moments.</em></h2>
+          <p className="eyebrow section-label">Community &amp; recognition</p>
+          <h2 id="recognition-title">Professional <em>recognition.</em></h2>
         </Reveal>
-        <div className="achievement-viewport" ref={viewport} tabIndex={pinned ? undefined : 0} role="region" aria-label="Competition results">
+        <div className="achievement-viewport" ref={viewport} tabIndex={pinned ? undefined : 0} role="region" aria-label="Professional recognition">
           <motion.ul className="achievement-track" ref={track} style={{ x }}>
-            {entries.map(({ name, result }, index) => {
-              const divider = result.indexOf(" · ");
-              const placing = divider < 0 ? result : result.slice(divider + 3);
-              return (
+            {entries.map(({ name, detail }, index) => (
                 <li className="achievement-card" key={name}>
                   <span className="achievement-icon" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                   <div>
-                    <p className="achievement-result">{placing}</p>
+                    <p className="achievement-result">{detail}</p>
                     <h3>{name}</h3>
-                    {divider >= 0 && <p className="achievement-role">{result.slice(0, divider)}</p>}
                   </div>
                 </li>
-              );
-            })}
+            ))}
           </motion.ul>
         </div>
       </div>

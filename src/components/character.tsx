@@ -2,6 +2,7 @@
 
 import { Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useDarkCharacter } from "./dark-character";
 import type { CharacterMedia } from "@/content/media";
 
 const HERO_VISIBILITY_THRESHOLD = 0.35;
@@ -9,9 +10,11 @@ type Sound = "pending" | "blocked" | "muted" | "enabled";
 
 export function Character({ media, name }: { media: CharacterMedia; name: string | null }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [sound, setSound] = useState<Sound>("pending");
   const [unavailable, setUnavailable] = useState(false);
+  useDarkCharacter(canvasRef, videoRef, media.poster, unavailable);
   const hasVideo = Boolean(media.webm || media.mp4);
   const description = name ? `Full-length character portrait of ${name}` : "Full-length character portrait";
 
@@ -168,6 +171,7 @@ export function Character({ media, name }: { media: CharacterMedia; name: string
                 {media.mp4 && <source src={media.mp4} type="video/mp4" />}
               </video>
             )}
+            <canvas ref={canvasRef} aria-hidden="true" />
           </div>
         </div>
         {hasVideo && !unavailable && (

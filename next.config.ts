@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
-const basePath = process.env.NODE_ENV === "production" ? "/port" : "";
+const basePath =
+  process.env.NODE_ENV === "production" ? "/portfolio-v2" : "";
 
 const nextConfig: NextConfig = {
   output: "export",
@@ -9,7 +10,13 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     unoptimized: true,
-    remotePatterns: [{ protocol: "https", hostname: "cdn.jsdelivr.net", pathname: "/gh/devicons/devicon@v2.16.0/icons/**" }],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "cdn.jsdelivr.net",
+        pathname: "/gh/devicons/devicon@v2.16.0/icons/**",
+      },
+    ],
   },
 };
 
