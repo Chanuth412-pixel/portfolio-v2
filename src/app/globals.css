@@ -440,10 +440,36 @@ em { color: var(--color-soft); font-family: var(--type-serif), Georgia, serif; f
   padding-top: 10svh;
 }
 
-@media (min-width: 1000px) {
+@media (min-width: 800px) and (max-width: 999px) {
+  .hero-wordmark { padding-top: max(5rem, 9svh); }
+  .hero-wordmark span { font-size: 18.4vw; }
   .hero-visual {
-    width: min(62vw, 64rem);
-    height: 65%;
+    width: min(64vw, 35rem);
+    margin-top: max(5rem, 9svh);
+  }
+  .hero-inner { padding-bottom: clamp(2.5rem, 9svh, 5.5rem); }
+}
+
+@media (min-width: 1000px) {
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 27% minmax(0, 1fr);
+    align-content: end;
+    align-items: start;
+    gap: clamp(.5rem, 1vw, 1rem);
+    padding-block: 5rem calc(clamp(2.5rem, 7svh, 4.75rem) + clamp(3rem, 10svh, 6rem));
+  }
+
+  .hero-actions {
+    grid-column: 3;
+    justify-self: start;
+    justify-items: start;
+    margin-block: 2rem 0;
+  }
+
+  .hero-visual {
+    width: min(76vw, 78rem);
+    height: 79%;
   }
 
   .hero-copy {
@@ -457,11 +483,11 @@ em { color: var(--color-soft); font-family: var(--type-serif), Georgia, serif; f
 
 @media (min-width: 1000px) {
   .hero-wordmark {
-    padding-top: 28svh;
+    padding-top: 8svh;
   }
 
   .hero-wordmark span {
-    font-size: min(20vw, 19rem);
+    font-size: min(23vw, 21.85rem);
   }
 }
 

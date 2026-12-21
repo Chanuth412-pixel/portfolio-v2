@@ -40,33 +40,7 @@ function compositeForeground(frame: ImageData, { background, queue }: MatteBuffe
   }
   expandFrom(0, 233);
 
-  let left = width;
-  let right = 0;
-  let top = height;
-  let bottom = 0;
-  for (let pixel = 0; pixel < background.length; pixel++) {
-    if (background[pixel]) continue;
-    const x = pixel % width;
-    const y = Math.floor(pixel / width);
-    left = Math.min(left, x);
-    right = Math.max(right, x);
-    top = Math.min(top, y);
-    bottom = Math.max(bottom, y);
-  }
-
-  // When the shoes meet, the white studio backdrop between the trouser legs
-  // can become enclosed. Seed that gap below the jacket, away from the shirt.
-  const enclosedStart = tail;
-  const inset = Math.floor((right - left) / 4);
-  for (let y = Math.ceil(top + (bottom - top) * 0.58); y < bottom; y++) {
-    for (let x = left + inset; x <= right - inset; x++) {
-      const pixel = y * width + x;
-      const offset = pixel * 4;
-      if (Math.min(data[offset], data[offset + 1], data[offset + 2]) >= 228) visit(pixel, 228);
-    }
-  }
-  expandFrom(enclosedStart, 208);
-
+  // Leave enclosed whites intact even when the camera crops into the torso.
   for (let pixel = 0; pixel < background.length; pixel++) {
     const offset = pixel * 4;
     if (background[pixel]) {
