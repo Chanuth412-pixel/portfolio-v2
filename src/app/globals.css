@@ -9,6 +9,8 @@
   --color-muted: #64615a;
   --color-rule: #ddd4c5;
   --color-on-ink: #f8f5ee;
+  --color-accent: #4338ca;
+  --color-accent-soft: #e6e4fb;
   --radius-card: 20px;
   --gutter: clamp(1rem, 2.23vw, 2rem);
   --shell-width: 1440px;
@@ -623,3 +625,45 @@ em { color: var(--color-soft); font-family: var(--type-serif), Georgia, serif; f
 .expertise-after { color: var(--color-muted); }
 .case-impact { padding: .75rem 1rem; border-left: 3px solid var(--color-ink); background: var(--color-surface-alt); font-size: .95rem; line-height: 1.5; }
 .case-impact strong { margin-right: .4rem; font-weight: 760; }
+
+/* Accent: electric indigo */
+:root[data-theme="dark"] { --color-accent: #9b9cff; --color-accent-soft: #24234a; }
+em { color: var(--color-accent); }
+::selection { background: var(--color-accent); color: #fff; }
+.button-primary { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+.button-primary:hover { background: color-mix(in srgb, var(--color-accent) 82%, #000); }
+[data-theme="dark"] .button-primary, [data-theme="dark"] .button-primary:hover { color: #0f1020; }
+.eyebrow.section-label { color: var(--color-accent); }
+.section-label::before { background: var(--color-accent); }
+.case-impact { border-left-color: var(--color-accent); background: var(--color-accent-soft); }
+.case-group-title { color: var(--color-accent); }
+.contact-address { text-decoration-color: var(--color-accent); }
+.contact-address:hover { color: var(--color-accent); }
+.periodic-tile[aria-pressed="true"], .periodic-tile:focus-visible { box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 4px var(--color-accent); }
+.toolkit-filters button[aria-pressed="true"] { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+.hero-availability { display: inline-flex; align-items: center; gap: .5rem; margin-bottom: .9rem; padding: .35rem .8rem; border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent); border-radius: 999px; background: var(--color-accent-soft); color: var(--color-accent); font-size: .78rem; font-weight: 650; }
+.hero-availability span { width: .5rem; height: .5rem; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 3px color-mix(in srgb, #16a34a 25%, transparent); }
+.about-stats dt { color: var(--color-accent); font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+.about-stats dd { font-size: .9rem; }
+.contact-pitch { max-width: 52ch; margin-bottom: 1.2rem; color: var(--color-soft); font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.55; }
+.expertise-block h3 { color: var(--color-accent); }
+.hero h1 em { color: var(--color-accent); }
+.hero-availability { white-space: nowrap; }
+@media (max-width: 640px) { .hero-availability { white-space: normal; } }
+
+/* Top-to-bottom reading layout */
+.section-hint { max-width: 60ch; margin-top: 1.1rem; color: var(--color-muted); font-size: 1rem; line-height: 1.55; }
+.exp-list { display: grid; gap: 1rem; margin-top: clamp(1.7rem, 3vw, 2.75rem); }
+.exp-item { display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr); gap: clamp(1rem, 3vw, 3rem); padding: clamp(1.2rem, 2.4vw, 2rem); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-surface); }
+.exp-period { font-weight: 700; color: var(--color-accent); }
+.exp-kind { margin-top: .25rem; color: var(--color-muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+.exp-body { display: grid; gap: .55rem; }
+.exp-body h3 { font-size: clamp(1.3rem, 2vw, 1.75rem); font-weight: 780; letter-spacing: -.025em; }
+@media (max-width: 720px) { .exp-item { grid-template-columns: 1fr; } }
+.project-jump { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+.project-jump a { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .9rem; border: 1px solid var(--color-rule); border-radius: 999px; background: var(--color-surface); font-size: .82rem; font-weight: 640; }
+.project-jump a:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.project-jump span, .case-group-title span { display: inline-grid; place-items: center; min-width: 1.5rem; padding: 0 .4rem; border-radius: 999px; background: var(--color-accent-soft); color: var(--color-accent); font-size: .72rem; font-weight: 700; }
+.case-group-title span { margin-left: .5rem; vertical-align: middle; }
+.case-group { scroll-margin-top: 5.5rem; }
+.section-intro > p.section-hint:last-of-type { max-width: 62ch; margin-top: 1.1rem; }

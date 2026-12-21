@@ -6,13 +6,12 @@ import { Experience, Expertise, Projects } from "@/components/casework";
 import { Navigation } from "@/components/navigation";
 import { PullCord } from "@/components/pull-cord";
 import { Recognition } from "@/components/recognition";
-import { Research } from "@/components/research";
 import { Reveal } from "@/components/reveal";
 import { Toolkit } from "@/components/toolkit";
 import { getPortfolioMedia } from "@/content/media";
 import { portfolio } from "@/content/portfolio";
 
-const { identity, hero, about, expertise, focus, timeline, projects, credentials, recognition, articles, contact, technologyGroups } = portfolio;
+const { identity, hero, about, expertise, stats, availability, focus, timeline, projects, credentials, recognition, contact, technologyGroups } = portfolio;
 
 export default function Home() {
   const { character, portrait } = getPortfolioMedia();
@@ -29,6 +28,7 @@ export default function Home() {
           <div className="shell hero-inner">
             <div className="hero-copy">
               <p className="eyebrow hero-eyebrow hero-enter">{identity.name}</p>
+              <p className="hero-availability hero-enter"><span aria-hidden="true" />{availability}</p>
               <h1 id="hero-title">
                 <span className="hero-title-line">{hero.title}</span>{" "}
                 <span className="hero-title-line"><em>{hero.accent}</em>{" "}{hero.suffix}</span>
@@ -37,8 +37,8 @@ export default function Home() {
               <p className="hero-description hero-enter">{hero.description}</p>
             </div>
             <div className="hero-actions">
-              {articles.length > 0 && <a className="button button-primary hero-research-link hero-enter" href="#research">
-                Explore research <span><ArrowUpRight size={17} aria-hidden="true" /></span>
+              {projects.length > 0 && <a className="button button-primary hero-research-link hero-enter" href="#projects">
+                View projects <span><ArrowUpRight size={17} aria-hidden="true" /></span>
               </a>}
               <div className="hero-secondary">
                 <a className="hero-enter" href="#contact">Get in touch</a>
@@ -52,46 +52,28 @@ export default function Home() {
         <section className="section about-section" id="about" aria-labelledby="about-title" tabIndex={-1}>
           <div className="shell about-layout">
             <Reveal className="section-intro about-intro">
-              <p className="eyebrow section-label">About</p>
+              <p className="eyebrow section-label">01 · About</p>
               <h2 id="about-title">{about.title}<br /><em>{about.accent}</em></h2>
               {about.intro.map((paragraph) => <p key={paragraph.slice(0, 24)}>{paragraph}</p>)}
               <div className="about-links">
-                <a className="button button-secondary" href={contact.url}>{contact.label} <ArrowUpRight size={15} aria-hidden="true" /></a>
+                <a className="button button-primary" href={contact.url}>Email me <ArrowUpRight size={15} aria-hidden="true" /></a>
               </div>
             </Reveal>
             <IdCard portrait={portrait} identity={identity} focus={focus} />
-            {focus.length > 0 && <Reveal className="about-focus" delay={120}>
-              <h3 className="eyebrow">Areas of focus</h3>
-              <dl>{focus.map(({ id, name, description }) => <div key={id}><dt>{name}</dt><dd>{description}</dd></div>)}</dl>
+            {stats.length > 0 && <Reveal className="about-focus about-stats" delay={120}>
+              <h3 className="eyebrow">By the numbers</h3>
+              <dl>{stats.map(({ value, label }) => <div key={label}><dt>{value}</dt><dd>{label}</dd></div>)}</dl>
             </Reveal>}
           </div>
         </section>
 
-        {expertise.length > 0 && <Expertise blocks={expertise} />}
-
         {timeline.length > 0 && <Experience entries={timeline} />}
-
-        {projects.length > 0 && <Projects projects={projects} />}
-
-        {technologyGroups.some(({ technologies }) => technologies.length > 0) && (
-          <section className="section toolkit-section" id="toolkit" aria-labelledby="toolkit-title" tabIndex={-1}>
-            <div className="shell">
-              <Reveal className="section-intro">
-                <p className="eyebrow section-label">Skills</p>
-                <h2 id="toolkit-title">The <em>periodic table</em> of my stack.</h2>
-              </Reveal>
-              <Toolkit technologyGroups={technologyGroups} />
-            </div>
-          </section>
-        )}
-
-        {articles.length > 0 && <Research articles={articles} />}
 
         {credentials.length > 0 && (
           <section className="section certification-section" id="certifications" aria-labelledby="certifications-title" tabIndex={-1}>
             <div className="shell work-split">
               <Reveal className="section-intro">
-                <p className="eyebrow section-label">Certifications</p>
+                <p className="eyebrow section-label">03 · Certifications</p>
                 <h2 id="certifications-title">Credentials <em>earned.</em></h2>
                 <a
                   className="button button-primary certification-credly"
@@ -132,13 +114,31 @@ export default function Home() {
 
         {recognition.length > 0 && <Recognition entries={recognition} />}
 
+        {expertise.length > 0 && <Expertise blocks={expertise} />}
+
+        {projects.length > 0 && <Projects projects={projects} />}
+
+        {technologyGroups.some(({ technologies }) => technologies.length > 0) && (
+          <section className="section toolkit-section" id="toolkit" aria-labelledby="toolkit-title" tabIndex={-1}>
+            <div className="shell">
+              <Reveal className="section-intro">
+                <p className="eyebrow section-label">07 · Skills</p>
+                <h2 id="toolkit-title">The <em>periodic table</em> of my stack.</h2>
+                <p className="section-hint">Pick a category to filter, then hover or tap a tile to see the tools behind it.</p>
+              </Reveal>
+              <Toolkit technologyGroups={technologyGroups} />
+            </div>
+          </section>
+        )}
+
         <section className="section contact-section" id="contact" aria-labelledby="contact-title" tabIndex={-1}>
           <div className="shell">
             <Reveal className="contact-intro">
-              <p className="eyebrow section-label">Contact</p>
+              <p className="eyebrow section-label">08 · Contact</p>
               <h2 id="contact-title">Let’s <em>connect.</em></h2>
             </Reveal>
             <Reveal className="contact-body" delay={120}>
+              <p className="contact-pitch">Hiring for a Director, Head of AI, Enterprise Architect, AI Security or GRC role? Send me a note and I'll reply within one business day.</p>
               <a className="contact-address" href={contact.url}>{contact.label} <ArrowUpRight size={20} aria-hidden="true" /></a>
             </Reveal>
           </div>

@@ -16,23 +16,27 @@ export function Experience({ entries }: { entries: readonly TimelineEntry[] }) {
     <section className="section" id="journey" aria-labelledby="journey-title" tabIndex={-1}>
       <div className="shell">
         <Reveal className="section-intro">
-          <p className="eyebrow section-label">Experience</p>
+          <p className="eyebrow section-label">02 · Experience</p>
           <h2 id="journey-title">Experience <em>&amp; education.</em></h2>
         </Reveal>
-        <Reveal delay={100}>
-          <ArticleAccordion panels={entries.map(({ id, organization, title, period, clients, highlights, kind }) => ({
-            id: `exp-${id}`,
-            name: organization,
-            context: `${kind} · ${period}`,
-            body: (
-              <div className="case-body">
-                <p className="case-role">{title}</p>
-                {clients && clients.length > 0 && <p className="case-meta">Clients: {clients.join(" · ")}</p>}
-                {highlights && highlights.length > 0 && <ul className="case-points">{highlights.map((h) => <li key={h}>{h}</li>)}</ul>}
-              </div>
-            ),
-          }))} />
-        </Reveal>
+        <ol className="exp-list">
+          {entries.map(({ id, organization, title, period, clients, highlights, kind }) => (
+            <li key={id}>
+              <Reveal className="exp-item">
+                <div className="exp-meta">
+                  <p className="exp-period">{period}</p>
+                  <p className="exp-kind">{kind}</p>
+                </div>
+                <div className="exp-body">
+                  <h3>{organization}</h3>
+                  <p className="case-role">{title}</p>
+                  {clients && clients.length > 0 && <p className="case-meta">Sectors: {clients.join(" · ")}</p>}
+                  {highlights && highlights.length > 0 && <ul className="case-points">{highlights.map((h) => <li key={h}>{h}</li>)}</ul>}
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
@@ -52,11 +56,11 @@ const GROUPS: readonly { id: Project["group"]; title: string }[] = [
   { id: "leadership", title: "Director & leadership" },
 ];
 
-function ProjectGroup({ title, projects }: { title: string; projects: readonly Project[] }) {
+function ProjectGroup({ id, title, projects }: { id: string; title: string; projects: readonly Project[] }) {
   if (projects.length === 0) return null;
   return (
-    <div className="case-group">
-      <h3 className="case-group-title">{title}</h3>
+    <div className="case-group" id={`projects-${id}`}>
+      <h3 className="case-group-title">{title} <span>{projects.length} projects</span></h3>
       <ArticleAccordion panels={projects.map(({ id, title: name, context, summary, highlights, impact, stack, roles }) => ({
         id: `proj-${id}`,
         name,
@@ -82,12 +86,19 @@ export function Projects({ projects }: { projects: readonly Project[] }) {
     <section className="section" id="projects" aria-labelledby="projects-title" tabIndex={-1}>
       <div className="shell">
         <Reveal className="section-intro">
-          <p className="eyebrow section-label">Projects</p>
+          <p className="eyebrow section-label">06 · Projects</p>
           <h2 id="projects-title">Selected <em>projects.</em></h2>
+          <p className="section-hint">{projects.length} projects, grouped by the roles I'm applying for. Jump to a group, then click any bar to open the project.</p>
         </Reveal>
+        <nav className="project-jump" aria-label="Project groups">
+          {GROUPS.map(({ id, title }) => {
+            const count = projects.filter((p) => p.group === id).length;
+            return count > 0 ? <a key={id} href={`#projects-${id}`}>{title} <span>{count}</span></a> : null;
+          })}
+        </nav>
         <Reveal delay={100}>
           {GROUPS.map(({ id, title }) => (
-            <ProjectGroup key={id} title={title} projects={projects.filter((p) => p.group === id)} />
+            <ProjectGroup key={id} id={id} title={title} projects={projects.filter((p) => p.group === id)} />
           ))}
         </Reveal>
       </div>
@@ -100,7 +111,7 @@ export function Expertise({ blocks }: { blocks: readonly ExpertiseBlock[] }) {
     <section className="section" id="expertise" aria-labelledby="expertise-title" tabIndex={-1}>
       <div className="shell">
         <Reveal className="section-intro">
-          <p className="eyebrow section-label">Expertise</p>
+          <p className="eyebrow section-label">05 · Expertise</p>
           <h2 id="expertise-title">What I <em>work on.</em></h2>
         </Reveal>
         <div className="expertise-grid">

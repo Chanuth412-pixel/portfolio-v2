@@ -53,7 +53,7 @@ export function Recognition({ entries }: { entries: readonly RecognitionEntry[] 
     >
       <div className="achievement-sticky">
         <Reveal className="shell section-intro">
-          <p className="eyebrow section-label">Community &amp; recognition</p>
+          <p className="eyebrow section-label">04 · Recognition</p>
           <h2 id="recognition-title">Professional <em>recognition.</em></h2>
         </Reveal>
         <div className="achievement-viewport" ref={viewport} tabIndex={pinned ? undefined : 0} role="region" aria-label="Professional recognition">
