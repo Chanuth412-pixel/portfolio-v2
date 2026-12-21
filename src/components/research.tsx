@@ -9,7 +9,7 @@ export function Research({ articles }: { articles: readonly Article[] }) {
       <div className="shell">
         <Reveal className="section-intro">
           <p className="eyebrow section-label">Articles</p>
-          <h2 id="research-title">Research <em>&amp; Insights</em></h2>
+          <h2 id="research-title">Project  <em>&amp; Experience</em></h2>
         </Reveal>
         <Reveal delay={100}>
           <ArticleAccordion panels={articles.map(({ id, title, topic, url }) => ({

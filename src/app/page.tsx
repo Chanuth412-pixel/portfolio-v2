@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUp, ArrowUpRight } from "lucide-react";
+import { AboutExpertise } from "@/components/about-expertise";
 import { Character } from "@/components/character";
 import { HeroWordmark } from "@/components/hero-wordmark";
 import { IdCard } from "@/components/id-card";
@@ -38,7 +39,7 @@ export default function Home() {
             </div>
             <div className="hero-actions">
               {articles.length > 0 && <a className="button button-primary hero-research-link hero-enter" href="#research">
-                Explore research <span><ArrowUpRight size={17} aria-hidden="true" /></span>
+                Explore projects <span><ArrowUpRight size={17} aria-hidden="true" /></span>
               </a>}
               <div className="hero-secondary">
                 <a className="hero-enter" href="#contact">Get in touch</a>
@@ -50,20 +51,32 @@ export default function Home() {
         </section>
 
         <section className="section about-section" id="about" aria-labelledby="about-title" tabIndex={-1}>
-          <div className="shell about-layout">
-            <Reveal className="section-intro about-intro">
-              <p className="eyebrow section-label">About</p>
-              <h2 id="about-title">{about.title}<br /><em>{about.accent}</em></h2>
-              <p>{about.description}</p>
+          <div className="shell">
+            <div className="about-layout">
+              <Reveal className="section-intro about-intro">
+                <p className="eyebrow section-label">About</p>
+                <h2 id="about-title">{about.title}<br /><em>{about.accent}</em></h2>
+                <div className="about-intro-copy">
+                  {about.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
+              </Reveal>
+              <div className="about-sidebar">
+                <IdCard portrait={portrait} identity={identity} focus={focus} />
+                {focus.length > 0 && <Reveal className="about-focus" delay={120}>
+                  <h3 className="eyebrow">Areas of focus</h3>
+                  <dl>{focus.map(({ id, name, description }) => <div key={id}><dt>{name}</dt><dd>{description}</dd></div>)}</dl>
+                </Reveal>}
+              </div>
+            </div>
+            <AboutExpertise categories={about.expertise} />
+            <section className="about-career" aria-labelledby="about-career-title">
+              <h3 id="about-career-title">{about.career.title}</h3>
+              <p>{about.career.text}</p>
+              <p>{about.closing}</p>
               <div className="about-links">
                 <a className="button button-secondary" href={contact.url}>{contact.label} <ArrowUpRight size={15} aria-hidden="true" /></a>
               </div>
-            </Reveal>
-            <IdCard portrait={portrait} identity={identity} focus={focus} />
-            {focus.length > 0 && <Reveal className="about-focus" delay={120}>
-              <h3 className="eyebrow">Areas of focus</h3>
-              <dl>{focus.map(({ id, name, description }) => <div key={id}><dt>{name}</dt><dd>{description}</dd></div>)}</dl>
-            </Reveal>}
+            </section>
           </div>
         </section>
 

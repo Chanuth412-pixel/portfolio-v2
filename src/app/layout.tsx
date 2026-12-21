@@ -25,10 +25,24 @@ const mono = localFont({
 
 const title = `${portfolio.identity.name} ? ${portfolio.identity.role}`;
 
+const { introduction, expertise, career, closing } = portfolio.about;
+const description = [
+  ...introduction,
+  ...expertise.flatMap(({ title, blocks }) => [
+    title,
+    ...blocks.map((block) => block.type === "paragraph"
+      ? block.text
+      : block.items.map((item) => `• ${item}`).join("\n")),
+  ]),
+  career.title,
+  career.text,
+  closing,
+].join("\n\n");
+
 export const metadata: Metadata = {
   title,
-  description: portfolio.about.description,
-  openGraph: { title, description: portfolio.about.description, type: "website" },
+  description,
+  openGraph: { title, description, type: "website" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
