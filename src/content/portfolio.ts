@@ -47,18 +47,18 @@ type Portfolio = {
 };
 
 export const portfolio: Portfolio = {
-  identity: { name: "Rahul Vadisetty", mark: "RV", role: "Cloud, AI & Cybersecurity Architect" },
+  identity: { name: "Rahul Vadisetty", mark: "RV", role: "Enterprise Architecture Leader - Cloud & AI Security · GRC · Modernization" },
   hero: {
     title: "Architecting",
     accent: "secure, intelligent",
     suffix: "systems.",
-    description: "Secure digital transformation, automation, governance, and scalable enterprise platforms.",
+    description: "",
   },
   about: {
     title: "The architect",
     accent: "behind the work.",
     description:
-      "Over 11 years of experience in cloud, AI, cybersecurity and enterprise architecture, focused on secure digital transformation, automation, governance and scalable enterprise platforms.",
+      "Years of experience in cloud, AI, cybersecurity and enterprise architecture, focused on secure digital transformation, automation, governance and scalable enterprise platforms.",
   },
   focus: [
     {
