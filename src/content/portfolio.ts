@@ -132,7 +132,7 @@ export const portfolio: Portfolio = {
     { value: "Zero", label: "downtime across cloud and database migrations" },
     { value: "CompTIA", label: "Senior SME for SecAI+ and AgentOps" },
   ],
-  availability: "Open to Director, Head of AI and Architect roles",
+  availability: "Open to Director · Head of AI · Enterprise Architect · AI Security Architect · GRC Architect · Cloud AI Modernization roles",
   focus: [
     { id: "modernization", name: "Cloud & data modernization", description: "Roadmaps, landing zones, database and warehouse migration, and cross-cloud moves across AWS, Azure, Google Cloud, Oracle Cloud and on-premises." },
     { id: "cost", name: "Cost optimization", description: "FinOps practices that tie spend to owners and remove waste without slowing delivery." },
