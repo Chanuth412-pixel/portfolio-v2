@@ -6,10 +6,12 @@ import { useEffect, useRef, useState } from "react";
 
 const links = [
   { id: "about", label: "About" },
-  { id: "toolkit", label: "Skills" },
-  { id: "Project", label: "Experience" },
-  { id: "certifications", label: "Certifications" },
+  { id: "expertise", label: "Expertise" },
   { id: "journey", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "toolkit", label: "Skills" },
+  { id: "research", label: "Research" },
+  { id: "certifications", label: "Certifications" },
   { id: "recognition", label: "Recognition" },
   { id: "contact", label: "Contact" },
 ];

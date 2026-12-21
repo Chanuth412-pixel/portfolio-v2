@@ -23,26 +23,12 @@ const mono = localFont({
   adjustFontFallback: false,
 });
 
-const title = `${portfolio.identity.name} ? ${portfolio.identity.role}`;
-
-const { introduction, expertise, career, closing } = portfolio.about;
-const description = [
-  ...introduction,
-  ...expertise.flatMap(({ title, blocks }) => [
-    title,
-    ...blocks.map((block) => block.type === "paragraph"
-      ? block.text
-      : block.items.map((item) => `• ${item}`).join("\n")),
-  ]),
-  career.title,
-  career.text,
-  closing,
-].join("\n\n");
+const title = `${portfolio.identity.name} | ${portfolio.identity.role}`;
 
 export const metadata: Metadata = {
   title,
-  description,
-  openGraph: { title, description, type: "website" },
+  description: portfolio.about.intro[0],
+  openGraph: { title, description: portfolio.about.intro[0], type: "website" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

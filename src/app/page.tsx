@@ -1,9 +1,8 @@
 import { ArrowDown, ArrowUp, ArrowUpRight } from "lucide-react";
-import { AboutExpertise } from "@/components/about-expertise";
 import { Character } from "@/components/character";
 import { HeroWordmark } from "@/components/hero-wordmark";
 import { IdCard } from "@/components/id-card";
-import { Timeline } from "@/components/journey";
+import { Experience, Expertise, Projects } from "@/components/casework";
 import { Navigation } from "@/components/navigation";
 import { PullCord } from "@/components/pull-cord";
 import { Recognition } from "@/components/recognition";
@@ -13,7 +12,7 @@ import { Toolkit } from "@/components/toolkit";
 import { getPortfolioMedia } from "@/content/media";
 import { portfolio } from "@/content/portfolio";
 
-const { identity, hero, about, focus, timeline, credentials, recognition, articles, contact, technologyGroups } = portfolio;
+const { identity, hero, about, expertise, focus, timeline, projects, credentials, recognition, articles, contact, technologyGroups } = portfolio;
 
 export default function Home() {
   const { character, portrait } = getPortfolioMedia();
@@ -39,7 +38,7 @@ export default function Home() {
             </div>
             <div className="hero-actions">
               {articles.length > 0 && <a className="button button-primary hero-research-link hero-enter" href="#research">
-                Explore projects <span><ArrowUpRight size={17} aria-hidden="true" /></span>
+                Explore research <span><ArrowUpRight size={17} aria-hidden="true" /></span>
               </a>}
               <div className="hero-secondary">
                 <a className="hero-enter" href="#contact">Get in touch</a>
@@ -51,34 +50,28 @@ export default function Home() {
         </section>
 
         <section className="section about-section" id="about" aria-labelledby="about-title" tabIndex={-1}>
-          <div className="shell">
-            <div className="about-layout">
-              <Reveal className="section-intro about-intro">
-                <p className="eyebrow section-label">About</p>
-                <h2 id="about-title">{about.title}<br /><em>{about.accent}</em></h2>
-                <div className="about-intro-copy">
-                  {about.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                </div>
-              </Reveal>
-              <div className="about-sidebar">
-                <IdCard portrait={portrait} identity={identity} focus={focus} />
-                {focus.length > 0 && <Reveal className="about-focus" delay={120}>
-                  <h3 className="eyebrow">Areas of focus</h3>
-                  <dl>{focus.map(({ id, name, description }) => <div key={id}><dt>{name}</dt><dd>{description}</dd></div>)}</dl>
-                </Reveal>}
-              </div>
-            </div>
-            <AboutExpertise categories={about.expertise} />
-            <section className="about-career" aria-labelledby="about-career-title">
-              <h3 id="about-career-title">{about.career.title}</h3>
-              <p>{about.career.text}</p>
-              <p>{about.closing}</p>
+          <div className="shell about-layout">
+            <Reveal className="section-intro about-intro">
+              <p className="eyebrow section-label">About</p>
+              <h2 id="about-title">{about.title}<br /><em>{about.accent}</em></h2>
+              {about.intro.map((paragraph) => <p key={paragraph.slice(0, 24)}>{paragraph}</p>)}
               <div className="about-links">
                 <a className="button button-secondary" href={contact.url}>{contact.label} <ArrowUpRight size={15} aria-hidden="true" /></a>
               </div>
-            </section>
+            </Reveal>
+            <IdCard portrait={portrait} identity={identity} focus={focus} />
+            {focus.length > 0 && <Reveal className="about-focus" delay={120}>
+              <h3 className="eyebrow">Areas of focus</h3>
+              <dl>{focus.map(({ id, name, description }) => <div key={id}><dt>{name}</dt><dd>{description}</dd></div>)}</dl>
+            </Reveal>}
           </div>
         </section>
+
+        {expertise.length > 0 && <Expertise blocks={expertise} />}
+
+        {timeline.length > 0 && <Experience entries={timeline} />}
+
+        {projects.length > 0 && <Projects projects={projects} />}
 
         {technologyGroups.some(({ technologies }) => technologies.length > 0) && (
           <section className="section toolkit-section" id="toolkit" aria-labelledby="toolkit-title" tabIndex={-1}>
@@ -133,18 +126,6 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-            </div>
-          </section>
-        )}
-
-        {timeline.length > 0 && (
-          <section className="section journey-section" id="journey" aria-labelledby="journey-title" tabIndex={-1}>
-            <div className="shell">
-              <Reveal className="section-intro journey-intro">
-                <p className="eyebrow section-label">Journey</p>
-                <h2 id="journey-title">Experience <em>&amp; education.</em></h2>
-              </Reveal>
-              <Timeline entries={timeline} />
             </div>
           </section>
         )}
