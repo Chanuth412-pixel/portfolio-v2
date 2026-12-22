@@ -1,12 +1,24 @@
 "use client";
 
 import { Plus } from "lucide-react";
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 
 type Panel = { id: string; name: string; context: string; body: ReactNode };
 
 export function ArticleAccordion({ panels }: { panels: readonly Panel[] }) {
   const [active, setActive] = useState(panels[0]?.id);
+
+  useEffect(() => {
+    function openFromHash() {
+      const target = panels.find(({ id }) => window.location.hash === `#open-${id}`);
+      if (!target) return;
+      setActive(target.id);
+      requestAnimationFrame(() => document.getElementById(`article-toggle-${target.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }));
+    }
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, [panels]);
 
   return (
     <div className="project-list" style={{ "--closed-panels": panels.length - 1 } as CSSProperties}>

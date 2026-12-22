@@ -16,7 +16,7 @@ export function Experience({ entries }: { entries: readonly TimelineEntry[] }) {
     <section className="section" id="journey" aria-labelledby="journey-title" tabIndex={-1}>
       <div className="shell">
         <Reveal className="section-intro">
-          <p className="eyebrow section-label">02 · Experience</p>
+          <p className="eyebrow section-label">03 · Experience</p>
           <h2 id="journey-title">Experience <em>&amp; education.</em></h2>
         </Reveal>
         <ol className="exp-list">
@@ -43,9 +43,14 @@ export function Experience({ entries }: { entries: readonly TimelineEntry[] }) {
 }
 
 const GROUPS: readonly { id: Project["group"]; title: string }[] = [
+  { id: "genai", title: "Generative AI & LLMs" },
+  { id: "agents", title: "Agentic AI" },
+  { id: "nvidia", title: "AI infrastructure, GPUs & data center (NVIDIA)" },
   { id: "ai-security", title: "AI security" },
+  { id: "secops", title: "Security operations, endpoint & disaster recovery" },
+  { id: "devsecops", title: "DevSecOps, AppSec, WAF & CI/CD" },
+  { id: "devops", title: "DevOps, platform engineering & edge" },
   { id: "offensive", title: "Offensive security & AI pentesting" },
-  { id: "agents", title: "Agentic AI & Head of AI" },
   { id: "modernization", title: "Cloud AI modernization & cost" },
   { id: "data", title: "Data migration, ETL & warehouses" },
   { id: "iac", title: "Infrastructure as code & landing zones" },
@@ -86,7 +91,7 @@ export function Projects({ projects }: { projects: readonly Project[] }) {
     <section className="section" id="projects" aria-labelledby="projects-title" tabIndex={-1}>
       <div className="shell">
         <Reveal className="section-intro">
-          <p className="eyebrow section-label">06 · Projects</p>
+          <p className="eyebrow section-label">07 · Projects</p>
           <h2 id="projects-title">Selected <em>projects.</em></h2>
           <p className="section-hint">{projects.length} projects, grouped by the roles I'm applying for. Jump to a group, then click any bar to open the project.</p>
         </Reveal>
@@ -111,7 +116,7 @@ export function Expertise({ blocks }: { blocks: readonly ExpertiseBlock[] }) {
     <section className="section" id="expertise" aria-labelledby="expertise-title" tabIndex={-1}>
       <div className="shell">
         <Reveal className="section-intro">
-          <p className="eyebrow section-label">05 · Expertise</p>
+          <p className="eyebrow section-label">06 · Expertise</p>
           <h2 id="expertise-title">What I <em>work on.</em></h2>
         </Reveal>
         <div className="expertise-grid">
@@ -124,6 +129,36 @@ export function Expertise({ blocks }: { blocks: readonly ExpertiseBlock[] }) {
             </Reveal>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+type FeaturedItem = { projectId: string; title: string; summary: string; result: string; roles: string };
+
+export function Featured({ items }: { items: readonly FeaturedItem[] }) {
+  return (
+    <section className="section featured-section" id="featured" aria-labelledby="featured-title" tabIndex={-1}>
+      <div className="shell">
+        <Reveal className="section-intro">
+          <p className="eyebrow section-label">02 · Featured</p>
+          <h2 id="featured-title">Six projects <em>worth a look.</em></h2>
+          <p className="section-hint">Select a card to open the full project.</p>
+        </Reveal>
+        <ul className="featured-grid">
+          {items.map(({ projectId, title, summary, result, roles }, index) => (
+            <li key={projectId}>
+              <Reveal delay={(index % 3) * 70}>
+                <a className="featured-card" href={`#open-proj-${projectId}`}>
+                  <p className="featured-result">{result}</p>
+                  <h3>{title}</h3>
+                  <p className="featured-summary">{summary}</p>
+                  <p className="featured-roles">{roles}</p>
+                </a>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

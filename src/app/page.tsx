@@ -2,7 +2,7 @@ import { ArrowDown, ArrowUp, ArrowUpRight } from "lucide-react";
 import { Character } from "@/components/character";
 import { HeroWordmark } from "@/components/hero-wordmark";
 import { IdCard } from "@/components/id-card";
-import { Experience, Expertise, Projects } from "@/components/casework";
+import { Experience, Expertise, Featured, Projects } from "@/components/casework";
 import { Navigation } from "@/components/navigation";
 import { PullCord } from "@/components/pull-cord";
 import { Recognition } from "@/components/recognition";
@@ -11,7 +11,7 @@ import { Toolkit } from "@/components/toolkit";
 import { getPortfolioMedia } from "@/content/media";
 import { portfolio } from "@/content/portfolio";
 
-const { identity, hero, about, expertise, stats, availability, focus, timeline, projects, credentials, recognition, contact, technologyGroups } = portfolio;
+const { identity, hero, about, expertise, stats, featured, availability, focus, timeline, projects, credentials, recognition, contact, technologyGroups } = portfolio;
 
 export default function Home() {
   const { character, portrait } = getPortfolioMedia();
@@ -67,13 +67,15 @@ export default function Home() {
           </div>
         </section>
 
+        {featured.length > 0 && <Featured items={featured} />}
+
         {timeline.length > 0 && <Experience entries={timeline} />}
 
         {credentials.length > 0 && (
           <section className="section certification-section" id="certifications" aria-labelledby="certifications-title" tabIndex={-1}>
             <div className="shell work-split">
               <Reveal className="section-intro">
-                <p className="eyebrow section-label">03 · Certifications</p>
+                <p className="eyebrow section-label">04 · Certifications</p>
                 <h2 id="certifications-title">Credentials <em>earned.</em></h2>
                 <a
                   className="button button-primary certification-credly"
@@ -95,12 +97,12 @@ export default function Home() {
                           {certificate.dates.map((date) => <p key={date}>{date}</p>)}
                           <a
                             className="button button-secondary"
-                            href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/certificates/${certificate.pdf}`}
+                            href={certificate.url ?? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/certificates/${certificate.pdf}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`View certificate for ${title}`}
                           >
-                            View certificate <ArrowUpRight size={15} aria-hidden="true" />
+                            {certificate.url ? "Verify credential" : "View certificate"} <ArrowUpRight size={15} aria-hidden="true" />
                           </a>
                         </div>
                       )}
@@ -122,7 +124,7 @@ export default function Home() {
           <section className="section toolkit-section" id="toolkit" aria-labelledby="toolkit-title" tabIndex={-1}>
             <div className="shell">
               <Reveal className="section-intro">
-                <p className="eyebrow section-label">07 · Skills</p>
+                <p className="eyebrow section-label">08 · Skills</p>
                 <h2 id="toolkit-title">The <em>periodic table</em> of my stack.</h2>
                 <p className="section-hint">Pick a category to filter, then hover or tap a tile to see the tools behind it.</p>
               </Reveal>
@@ -134,7 +136,7 @@ export default function Home() {
         <section className="section contact-section" id="contact" aria-labelledby="contact-title" tabIndex={-1}>
           <div className="shell">
             <Reveal className="contact-intro">
-              <p className="eyebrow section-label">08 · Contact</p>
+              <p className="eyebrow section-label">09 · Contact</p>
               <h2 id="contact-title">Let’s <em>connect.</em></h2>
             </Reveal>
             <Reveal className="contact-body" delay={120}>
