@@ -515,7 +515,7 @@ export const portfolio: Portfolio = {
       id: "gia",
       kind: "Experience",
       organization: "GIA",
-      title: "Cloud AI Architect · Governance Director · Head of AI",
+      title: "Enterprise AI Architecture · AI Security · AI Governance and Risk · Multi-Cloud (AWS, Azure, GCP) · Data Platforms · Program Leadership",
       period: "July 2025 – Present",
       highlights: [
         "Lead AI strategy and governance as Head of AI, reporting to the CISO and CTO.",
@@ -528,7 +528,7 @@ export const portfolio: Portfolio = {
       id: "us-bank",
       kind: "Experience",
       organization: "U.S. Bank",
-      title: "Cloud AI Architect · Cloud Security Architect",
+      title: "Enterprise AI Architecture · AI Security · AI Governance and Risk · Multi-Cloud (AWS, Azure, GCP) · Data Platforms · Program Leadership",
       period: "March 2023 – May 2025",
       highlights: [
         "Designed cloud and AI security controls for a regulated banking environment across Azure, AWS and Google Cloud.",
